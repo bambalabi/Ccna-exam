@@ -469,8 +469,28 @@ html, body {
   color: #6d28d9;
   text-decoration: underline dotted #a78bfa;
   text-underline-offset: 2px;
-  cursor: help;
+  cursor: pointer;
 }
+.hl-abbr:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; border-radius: 3px; }
+
+/* tap/click popup with the full name of an abbreviation */
+.abbr-popup {
+  position: absolute;
+  z-index: 50;
+  max-width: min(320px, calc(100vw - 16px));
+  background: #2e1065;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  box-shadow: 0 4px 16px rgba(16, 42, 67, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+.abbr-popup strong { color: #ddd6fe; }
 
 /* ---------- History ---------- */
 .history-card h2 { margin-top: 0; color: var(--navy); }

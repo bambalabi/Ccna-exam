@@ -280,6 +280,7 @@
     bindResults();
     bindHistory();
     Exam.bindControls();
+    Highlight.initPopup();
     Review.bindControls();
     Guide.bindControls();
     if (typeof Labs !== "undefined") Labs.bindControls();

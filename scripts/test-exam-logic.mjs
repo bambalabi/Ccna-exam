@@ -24,6 +24,8 @@ function makeEl() {
     },
     style: {},
     dataset: {},
+    attrs: {},
+    setAttribute(k, v) { this.attrs[k] = v; },
     textContent: "",
     className: "",
     title: "",
@@ -179,6 +181,13 @@ for (const q of bank) {
   assert(parts.every((p) => p.type !== "abbr" || p.title), "abbreviation without expansion in " + q.id);
 }
 assert(bank.some((q) => Highlight.tokenize(q.explanation).some((p) => p.type === "cmd")), "no commands marked in bank");
+
+// rendered abbreviations carry their expansion and are focusable (tap/keyboard popup)
+const host = document.createElement("div");
+Highlight.render(host, "The \x60show ip route\x60 output lists OSPF routes.");
+const abbrEl = host.children.find((c) => c.className === "hl-abbr");
+assert(abbrEl && abbrEl.dataset.full === "Open Shortest Path First", "abbr element missing data-full");
+assert(abbrEl.tabIndex === 0 && abbrEl.attrs.role === "button", "abbr element not keyboard focusable");
 
 // --- practice mode: Review Answer reveals right/wrong + explanation and locks the answer ---
 Exam.bindControls();
