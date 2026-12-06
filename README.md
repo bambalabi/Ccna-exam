@@ -1,88 +1,49 @@
 # CCNA 200-301 Exam Simulator
 
-A realistic, browser-based simulator for the Cisco CCNA 200-301 certification exam. No build step, no server, no account — just open the page and take an exam.
+Practice for the Cisco CCNA 200-301 exam right in your browser. No sign-up, no downloads, no installation. Open the page and start studying.
 
-## Features
+## 👉 [Open the site: bambalabi.github.io/Ccna-exam](https://bambalabi.github.io/Ccna-exam/)
 
-- **600-question bank** covering all six official exam domains at the official weightings:
-  | Domain | Weight | Questions |
-  |---|---|---|
-  | Network Fundamentals | 20% | 120 |
-  | Network Access | 20% | 120 |
-  | IP Connectivity | 25% | 150 |
-  | IP Services | 10% | 60 |
-  | Security Fundamentals | 15% | 90 |
-  | Automation and Programmability | 10% | 60 |
-- **Real exam question formats**: single-answer multiple choice, multi-answer ("Choose two/three", all-or-nothing grading), and drag-and-drop matching.
-- **Realistic timing**: 1.2 minutes per question, exactly the real exam's ratio (100 questions = 120 minutes). The timer auto-submits when it expires.
-- **Choose your exam length**: 10–120 questions; each exam draws a fresh random, domain-weighted selection with shuffled answer order.
-- **Two modes**:
-  - *Exam mode* — forward-only navigation, answers are final, just like at the testing center.
-  - *Practice mode* — free navigation, flag questions for review, change answers before submitting.
-    Click **Review Answer** after answering to see immediately whether you are right: the correct
-    option(s) turn green, a wrong pick turns red, and the explanation appears. The answer is then
-    locked, and the question palette shows it as reviewed correct (green) or incorrect (red).
-- **Cisco-style score report**: scaled score out of 1000 with the 825 passing cutoff, raw percentage, and a per-domain performance breakdown.
-- **Mistake review**: every question shows your answer vs. the correct answer plus a detailed explanation of why each option is right or wrong.
-- **Highlighted explanations**: IOS commands in explanations (`show ip route`) appear in a terminal-style
-  monospace font, and networking abbreviations (OSPF, VLAN, ACL…) in a bold violet font. Hover an
-  abbreviation to see what it stands for.
-- **Progress tracking**: exam history, score trend, and weakest-domain stats stored locally in your browser.
+---
 
-## Config & Troubleshooting study tools
+## What you can do
 
-Beyond the exam simulator, the site covers the hands-on side of the blueprint — every
-"configure and verify / troubleshoot" objective:
+### Take practice exams
+- **600 questions** covering all six official exam topics, in the same proportions as the real exam:
 
-- **Study Guide** — 20 reference topics (VLANs & trunks, EtherChannel, Rapid PVST+,
-  static routing, OSPFv2, NAT, NTP, DHCP, SSH, ACLs, port security, DHCP snooping,
-  DAI, and more). Each topic has an overview, IOS configuration examples, verification
-  (`show`) commands, a symptom → cause → fix troubleshooting table, and exam tips.
-  Content lives in `data/guide-*.js`; validate with `node scripts/validate-guide.mjs`.
-- **CLI Labs** — 19 hands-on labs in a simulated IOS terminal with mode tracking
-  (`>`, `#`, `(config)#`, …), Cisco-style command abbreviations (`conf t`, `int fa0/1`),
-  per-step hints, and free `show`-command exploration:
-  - *Configuration labs* walk you through building a feature step by step.
-  - *Troubleshooting labs* present a broken device: diagnose it from `show` output,
-    then fix the fault to complete the lab.
+  | Topic | Share of exam |
+  |---|---|
+  | Network Fundamentals | 20% |
+  | Network Access | 20% |
+  | IP Connectivity | 25% |
+  | IP Services | 10% |
+  | Security Fundamentals | 15% |
+  | Automation and Programmability | 10% |
 
-  Labs live in `data/labs-*.js` and declare expected commands in a small spec DSL
-  (`conf(igure) t(erminal)`, `{if=FastEthernet0/1}`) compiled by `js/cli-matcher.js`.
-  Validate with `node scripts/validate-labs.mjs`, and run the matcher's own tests with
-  `node scripts/test-cli-matcher.mjs`.
+- **Real exam question types**: single answer, "choose two/three", and drag-and-drop matching.
+- **Real exam timing**: 100 questions = 120 minutes. The exam submits itself when time runs out.
+- **Pick your exam length** from 10 to 120 questions. Every exam is a fresh random mix with shuffled answers.
 
-Guide read-progress and lab completions are stored locally in your browser, like exam history.
+### Choose how you practice
+- **Exam mode**: move forward only and answers are final, like at the testing center.
+- **Practice mode**: move freely between questions, flag ones to revisit, and click **Review Answer** to see right away whether you got it right, with a full explanation.
 
-## Running locally
+### Learn from your results
+- **Score report** in Cisco style: a score out of 1000 (825 to pass), your percentage, and a breakdown by topic.
+- **Mistake review**: see your answer next to the correct one, with an explanation of why each option is right or wrong.
+- **Progress tracking**: your exam history, score trend, and weakest topics, saved privately in your browser.
+- **Easy-to-read explanations**: IOS commands appear in a terminal font, and networking abbreviations (OSPF, VLAN, ACL…) are highlighted. Hover over one to see what it stands for.
 
-Open `index.html` in a browser, or serve the folder:
+### Study and get hands-on
+- **Study Guide**: 20 topics, including VLANs, EtherChannel, OSPF, NAT, DHCP, SSH, ACLs, and port security. Each has an overview, example configurations, `show` commands to verify, a troubleshooting table, and exam tips.
+- **CLI Labs**: 19 hands-on labs in a simulated Cisco terminal. Build a feature step by step, or fix a broken device by reading its `show` output. Hints are available if you get stuck.
 
-```sh
-python3 -m http.server
-# then visit http://localhost:8000
-```
+---
 
-## Deployment
+## Good to know
 
-Pushes to `main` deploy automatically to GitHub Pages via `.github/workflows/deploy-pages.yml`.
-One-time setup: in the repository settings, set **Settings → Pages → Source** to **GitHub Actions**.
+- **Works on any device** with a modern web browser.
+- **Free and private**: your progress is stored only in your own browser, never on a server.
+- **Not affiliated with Cisco.** All questions are original and written for practice. CCNA is a trademark of Cisco Systems, Inc.
 
-## Development
-
-The question bank lives in `data/questions-*.js` (one file per exam domain). After editing questions, validate the bank:
-
-```sh
-node scripts/validate-questions.mjs
-```
-
-The validator enforces per-domain counts, unique IDs, valid answer indices, consistent drag-and-drop mappings, and minimum explanation quality.
-
-In explanations, wrap IOS commands in backticks — `` `switchport access vlan 20` `` — so they render
-in the command style; the validator rejects unbalanced or empty backtick spans. Abbreviations are
-highlighted automatically from the curated list (with expansions) in `js/highlight.js`; add new ones there.
-`node scripts/test-exam-logic.mjs` smoke-tests the exam engine, the highlighter and the practice-mode
-Review Answer flow.
-
-## Disclaimer
-
-This is an independent study tool. All questions are original and written for practice purposes; it is not affiliated with or endorsed by Cisco. CCNA is a trademark of Cisco Systems, Inc.
+Good luck with your exam! 🎓
