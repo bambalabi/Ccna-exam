@@ -19,8 +19,14 @@ A realistic, browser-based simulator for the Cisco CCNA 200-301 certification ex
 - **Two modes**:
   - *Exam mode* — forward-only navigation, answers are final, just like at the testing center.
   - *Practice mode* — free navigation, flag questions for review, change answers before submitting.
+    Click **Review Answer** after answering to see immediately whether you are right: the correct
+    option(s) turn green, a wrong pick turns red, and the explanation appears. The answer is then
+    locked, and the question palette shows it as reviewed correct (green) or incorrect (red).
 - **Cisco-style score report**: scaled score out of 1000 with the 825 passing cutoff, raw percentage, and a per-domain performance breakdown.
 - **Mistake review**: every question shows your answer vs. the correct answer plus a detailed explanation of why each option is right or wrong.
+- **Highlighted explanations**: IOS commands in explanations (`show ip route`) appear in a terminal-style
+  monospace font, and networking abbreviations (OSPF, VLAN, ACL…) in a bold violet font. Hover an
+  abbreviation to see what it stands for.
 - **Progress tracking**: exam history, score trend, and weakest-domain stats stored locally in your browser.
 
 ## Config & Troubleshooting study tools
@@ -70,6 +76,12 @@ node scripts/validate-questions.mjs
 ```
 
 The validator enforces per-domain counts, unique IDs, valid answer indices, consistent drag-and-drop mappings, and minimum explanation quality.
+
+In explanations, wrap IOS commands in backticks — `` `switchport access vlan 20` `` — so they render
+in the command style; the validator rejects unbalanced or empty backtick spans. Abbreviations are
+highlighted automatically from the curated list (with expansions) in `js/highlight.js`; add new ones there.
+`node scripts/test-exam-logic.mjs` smoke-tests the exam engine, the highlighter and the practice-mode
+Review Answer flow.
 
 ## Disclaimer
 

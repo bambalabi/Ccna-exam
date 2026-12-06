@@ -195,7 +195,7 @@
       "Configuring login banners on the vty lines of switches"
     ],
     answer: [0, 1],
-    explanation: "Physical access control protects equipment and facilities from unauthorized physical entry; biometric locks restrict who can open the door, and surveillance cameras deter and detect physical intrusion. The service password-encryption command obscures passwords in a device configuration file, which is a logical device-hardening measure. Login banners present legal notices to users connecting to the CLI and likewise control logical, not physical, access."
+    explanation: "Physical access control protects equipment and facilities from unauthorized physical entry; biometric locks restrict who can open the door, and surveillance cameras deter and detect physical intrusion. The `service password-encryption` command obscures passwords in a device configuration file, which is a logical device-hardening measure. Login banners present legal notices to users connecting to the CLI and likewise control logical, not physical, access."
   },
   {
     id: "sec-015",
@@ -209,7 +209,7 @@
       "The enable password takes precedence because it appears first in the configuration"
     ],
     answer: [0],
-    explanation: "The enable secret command stores the password as an MD5 hash (type 5) by default and always overrides the enable password when both exist. The enable password is stored in plaintext unless service password-encryption is applied, and even then it only receives weak, reversible type 7 encoding. The enable secret is hashed automatically without requiring service password-encryption, and precedence is determined by command type, not configuration order."
+    explanation: "The `enable secret` command stores the password as an MD5 hash (type 5) by default and always overrides the `enable password` when both exist. The `enable password` is stored in plaintext unless `service password-encryption` is applied, and even then it only receives weak, reversible type 7 encoding. The `enable secret` is hashed automatically without requiring `service password-encryption`, and precedence is determined by command type, not configuration order."
   }
 );
 (window.QUESTION_BANK = window.QUESTION_BANK || []).push(
@@ -226,7 +226,7 @@
       "172.16.6.250"
     ],
     answer: [1],
-    explanation: "The wildcard 0.0.3.255 makes the deny statement match sources 172.16.4.0 through 172.16.7.255, so 172.16.5.10 and 172.16.6.250 are denied by the first line. The permit statement with wildcard 0.0.15.255 matches 172.16.0.0 through 172.16.15.255, which includes 172.16.8.20, so it is permitted. 172.16.16.1 falls outside the permit range and is dropped by the implicit deny at the end of every ACL."
+    explanation: "The wildcard 0.0.3.255 makes the `deny` statement match sources 172.16.4.0 through 172.16.7.255, so 172.16.5.10 and 172.16.6.250 are denied by the first line. The `permit` statement with wildcard 0.0.15.255 matches 172.16.0.0 through 172.16.15.255, which includes 172.16.8.20, so it is permitted. 172.16.16.1 falls outside the permit range and is dropped by the implicit deny at the end of every ACL."
   },
   {
     id: "sec-017",
@@ -284,7 +284,7 @@
       "The ping is dropped because ICMP traffic requires an explicit permit icmp statement in every ACL by default"
     ],
     answer: [0],
-    explanation: "Every IOS ACL ends with an invisible implicit deny any statement. The ACL permits only TCP traffic to ports 22 and 80 on the server, so an ICMP echo request matches neither permit line and is silently dropped by the implicit deny. The absence of an explicit deny does not mean traffic is allowed, and extended ACLs absolutely can filter ICMP. The fourth option is wrong because ICMP is dropped by the implicit deny, not by a special ICMP rule."
+    explanation: "Every IOS ACL ends with an invisible implicit `deny any` statement. The ACL permits only TCP traffic to ports 22 and 80 on the server, so an ICMP echo request matches neither permit line and is silently dropped by the implicit deny. The absence of an explicit deny does not mean traffic is allowed, and extended ACLs absolutely can filter ICMP. The fourth option is wrong because ICMP is dropped by the implicit deny, not by a special ICMP rule."
   },
   {
     id: "sec-021",
@@ -299,7 +299,7 @@
       "An HTTP request from 10.2.2.8 to 198.51.100.20"
     ],
     answer: [1, 2],
-    explanation: "The DNS query matches the permit udp any any eq 53 statement, and the SMTP connection to 203.0.113.10 on TCP port 25 matches the third statement, so both are forwarded. The Telnet session is explicitly denied by the first line, which matches destination port 23. The HTTP request matches no permit statement and is discarded by the implicit deny that terminates every ACL."
+    explanation: "The DNS query matches the `permit udp any any eq 53` statement, and the SMTP connection to 203.0.113.10 on TCP port 25 matches the third statement, so both are forwarded. The Telnet session is explicitly denied by the first line, which matches destination port 23. The HTTP request matches no permit statement and is discarded by the implicit deny that terminates every ACL."
   },
   {
     id: "sec-022",
@@ -342,7 +342,7 @@
       "ip access-list extended SERVER-PROTECT\n 5 deny tcp 192.168.50.0 0.0.0.255 host 10.5.5.5 eq 22"
     ],
     answer: [0],
-    explanation: "Named ACLs support sequence numbers, so inserting the permit statement at sequence 15 places it before the deny at sequence 20, allowing SSH to be matched first. Adding the statement at sequence 30 puts it after the deny, so SSH traffic would already be dropped before reaching it. Creating access-list 100 builds a separate ACL that is not applied to the interface, and a deny statement at sequence 5 would block SSH rather than permit it."
+    explanation: "Named ACLs support sequence numbers, so inserting the `permit` statement at sequence 15 places it before the deny at sequence 20, allowing SSH to be matched first. Adding the statement at sequence 30 puts it after the deny, so SSH traffic would already be dropped before reaching it. Creating `access-list 100` builds a separate ACL that is not applied to the interface, and a `deny` statement at sequence 5 would block SSH rather than permit it."
   },
   {
     id: "sec-025",
@@ -356,7 +356,7 @@
       "255.255.255.0"
     ],
     answer: [0],
-    explanation: "A wildcard bit of 0 means the corresponding address bit must match exactly, so the wildcard 0.0.0.0 requires all 32 bits to match a single address, which is exactly what the host keyword does. The wildcard 255.255.255.255 ignores every bit and is equivalent to the any keyword. The masks 0.0.0.255 and 255.255.255.0 are wrong because the first matches a /24 range of addresses and the second is a subnet mask pattern, not a host wildcard."
+    explanation: "A wildcard bit of 0 means the corresponding address bit must match exactly, so the wildcard 0.0.0.0 requires all 32 bits to match a single address, which is exactly what the `host` keyword does. The wildcard 255.255.255.255 ignores every bit and is equivalent to the `any` keyword. The masks 0.0.0.255 and 255.255.255.0 are wrong because the first matches a /24 range of addresses and the second is a subnet mask pattern, not a host wildcard."
   },
   {
     id: "sec-026",
@@ -371,7 +371,7 @@
       "Hosts in 10.99.99.0/24 can reach R1 using both Telnet and SSH"
     ],
     answer: [0],
-    explanation: "The access-class command applies the ACL to management sessions terminating at the vty lines, not to transit traffic, so only sources in 10.99.99.0/24 may connect and the implicit deny blocks all other addresses. Because the ACL is a permit statement, those hosts are allowed rather than blocked. Telnet is unavailable to everyone because transport input ssh restricts the vty lines to SSH only, and traffic routed through R1 is completely unaffected by an access-class entry."
+    explanation: "The `access-class` command applies the ACL to management sessions terminating at the vty lines, not to transit traffic, so only sources in 10.99.99.0/24 may connect and the implicit deny blocks all other addresses. Because the ACL is a `permit` statement, those hosts are allowed rather than blocked. Telnet is unavailable to everyone because `transport input ssh` restricts the vty lines to SSH only, and traffic routed through R1 is completely unaffected by an `access-class` entry."
   },
   {
     id: "sec-027",
@@ -416,7 +416,7 @@
       "Return traffic requires a permit udp any any established statement as well"
     ],
     answer: [0],
-    explanation: "Because ACL processing stops at the first match, the deny ip any any statement at sequence 10 matches every packet and the established permit at sequence 20 can never be reached. The engineer must place the permit statement before the deny. The established keyword works in either direction, the log keyword only generates syslog messages and does not change matching behavior, and established applies only to TCP because it checks the ACK or RST flags, so a UDP version does not exist."
+    explanation: "Because ACL processing stops at the first match, the `deny ip any any` statement at sequence 10 matches every packet and the established permit at sequence 20 can never be reached. The engineer must place the `permit` statement before the deny. The `established` keyword works in either direction, the `log` keyword only generates syslog messages and does not change matching behavior, and established applies only to TCP because it checks the ACK or RST flags, so a UDP version does not exist."
   },
   {
     id: "sec-030",
@@ -453,7 +453,7 @@
       "The permit ip any any statement is matched before the deny statement"
     ],
     answer: [0],
-    explanation: "Inbound on Gi0/0 means packets entering the router from the LAN, which is traffic sourced by internal hosts, so packets arriving from the Internet toward the web servers never hit the ACL. The fix is to apply the ACL inbound on Gi0/1 or outbound on Gi0/0. The established keyword is unrelated to this failure, extended ACLs are exactly what match TCP port 80, and statements are processed top-down so the deny would be evaluated before the permit."
+    explanation: "Inbound on Gi0/0 means packets entering the router from the LAN, which is traffic sourced by internal hosts, so packets arriving from the Internet toward the web servers never hit the ACL. The fix is to apply the ACL inbound on Gi0/1 or outbound on Gi0/0. The `established` keyword is unrelated to this failure, extended ACLs are exactly what match TCP port 80, and statements are processed top-down so the deny would be evaluated before the permit."
   },
   {
     id: "sec-032",
@@ -467,7 +467,7 @@
       "It permits TCP traffic only after the three-way handshake is verified in the router's connection table"
     ],
     answer: [0],
-    explanation: "The established keyword matches TCP segments with the ACK or RST bit set, which are present in every segment of a session except the initial SYN. This allows replies to internally initiated connections while blocking new inbound connection attempts. It is a stateless check of TCP flags, not stateful inspection, so the router keeps no connection table and cannot extend the behavior to UDP or ICMP. A segment with only SYN set is exactly what the keyword blocks."
+    explanation: "The `established` keyword matches TCP segments with the ACK or RST bit set, which are present in every segment of a session except the initial SYN. This allows replies to internally initiated connections while blocking new inbound connection attempts. It is a stateless check of TCP flags, not stateful inspection, so the router keeps no connection table and cannot extend the behavior to UDP or ICMP. A segment with only SYN set is exactly what the keyword blocks."
   },
   {
     id: "sec-033",
@@ -482,7 +482,7 @@
       "192.168.7.255"
     ],
     answer: [0, 1],
-    explanation: "The wildcard 0.0.1.255 allows the last 9 bits to vary, so the deny statement matches 192.168.8.0 through 192.168.9.255, a /23 block. Both 192.168.8.200 and 192.168.9.77 fall inside that range and are denied. 192.168.10.3 is beyond the upper boundary and 192.168.7.255 is below the lower boundary, so both fall through to the permit any statement and are forwarded."
+    explanation: "The wildcard 0.0.1.255 allows the last 9 bits to vary, so the `deny` statement matches 192.168.8.0 through 192.168.9.255, a /23 block. Both 192.168.8.200 and 192.168.9.77 fall inside that range and are denied. 192.168.10.3 is beyond the upper boundary and 192.168.7.255 is below the lower boundary, so both fall through to the `permit any` statement and are forwarded."
   },
   {
     id: "sec-034",
@@ -526,7 +526,7 @@
       "Wait for the aging timer to expire and re-enable the port automatically"
     ],
     answer: [0],
-    explanation: "The Secure-shutdown port status indicates the interface is in the err-disabled state after a violation. The fastest manual recovery is to remove the offending device and bounce the interface with shutdown followed by no shutdown. Changing the violation mode does not recover an already disabled port, clearing the MAC table has no effect on err-disabled interfaces, and the aging time of 0 means no automatic aging occurs; automatic recovery would require errdisable recovery to be configured."
+    explanation: "The Secure-shutdown port status indicates the interface is in the err-disabled state after a violation. The fastest manual recovery is to remove the offending device and bounce the interface with shutdown followed by `no shutdown`. Changing the violation mode does not recover an already disabled port, clearing the MAC table has no effect on err-disabled interfaces, and the aging time of 0 means no automatic aging occurs; automatic recovery would require `errdisable recovery` to be configured."
   },
   {
     id: "sec-037",
@@ -570,7 +570,7 @@
       "Learned MAC addresses age out after the default sticky timer of five minutes"
     ],
     answer: [0],
-    explanation: "Sticky learning converts dynamically learned source MAC addresses into switchport port-security mac-address sticky entries in the running configuration. They become permanent only when the administrator saves the configuration with copy running-config startup-config; the switch never writes to the startup configuration automatically. Manual entry describes static secure MAC configuration, not sticky, and sticky addresses do not age out by default."
+    explanation: "Sticky learning converts dynamically learned source MAC addresses into `switchport port-security mac-address sticky` entries in the running configuration. They become permanent only when the administrator saves the configuration with `copy running-config startup-config`; the switch never writes to the startup configuration automatically. Manual entry describes static secure MAC configuration, not sticky, and sticky addresses do not age out by default."
   },
   {
     id: "sec-040",
@@ -599,7 +599,7 @@
       "switchport port-security mac-address sticky"
     ],
     answer: [0],
-    explanation: "Port security can only be enabled on interfaces that are statically configured as access or trunk ports, and the default dynamic auto or dynamic desirable DTP modes are rejected. Configuring switchport mode access makes the port a static access port so the port-security command is accepted. The nonegotiate command still requires a static mode to be set, no switchport turns the interface into a routed port where port security is unsupported, and sticky learning cannot be configured before port security itself is accepted."
+    explanation: "Port security can only be enabled on interfaces that are statically configured as access or trunk ports, and the default dynamic auto or dynamic desirable DTP modes are rejected. Configuring `switchport mode access` makes the port a static access port so the `port-security` command is accepted. The `nonegotiate` command still requires a static mode to be set, `no switchport` turns the interface into a routed port where port security is unsupported, and sticky learning cannot be configured before port security itself is accepted."
   },
   {
     id: "sec-042",
@@ -614,7 +614,7 @@
       "switchport port-security violation protect on each interface"
     ],
     answer: [0],
-    explanation: "The errdisable recovery cause psecure-violation command enables automatic recovery for ports disabled by port security, and the recovery interval of 300 seconds re-enables them after five minutes. Port security aging controls how long secure MAC addresses remain in the table, not how err-disabled ports recover. The errdisable detect command controls which events trigger err-disable rather than recovery, and changing the violation mode to protect prevents future shutdowns but does not recover ports that are already disabled."
+    explanation: "The `errdisable recovery cause psecure-violation` command enables automatic recovery for ports disabled by port security, and the recovery interval of 300 seconds re-enables them after five minutes. Port security aging controls how long secure MAC addresses remain in the table, not how err-disabled ports recover. The `errdisable detect` command controls which events trigger err-disable rather than recovery, and changing the violation mode to protect prevents future shutdowns but does not recover ports that are already disabled."
   },
   {
     id: "sec-043",
@@ -768,7 +768,7 @@
       "Console requires no credentials; SSH requires only the password cisco123"
     ],
     answer: [0],
-    explanation: "The console line uses the login command with a line password, so a console user is prompted only for the password cisco123. The vty lines use login local, which authenticates against the local username database, so SSH users must supply the admin username and its secret. The credential sources are configured independently per line, so the same method does not apply to both, and the login command on the console means credentials are definitely required there."
+    explanation: "The console line uses the `login` command with a line password, so a console user is prompted only for the password cisco123. The vty lines use `login local`, which authenticates against the local username database, so SSH users must supply the admin username and its secret. The credential sources are configured independently per line, so the same method does not apply to both, and the `login` command on the console means credentials are definitely required there."
   },
   {
     id: "sec-053",
@@ -783,7 +783,7 @@
       "It remains in plaintext because service password-encryption affects only the enable password"
     ],
     answer: [0],
-    explanation: "The service password-encryption command applies the Vigenere-based type 7 encoding to line and other plaintext passwords, indicated by the 7 in the configuration. This encoding only deters casual shoulder surfing; numerous public tools reverse it instantly. It is not a one-way MD5 hash, which is what enable secret uses and is shown as type 5, and it is not AES, which applies to type 6 encryption with a configured master key. The command clearly did change the password from plaintext, so the last option is wrong."
+    explanation: "The `service password-encryption` command applies the Vigenere-based type 7 encoding to line and other plaintext passwords, indicated by the 7 in the configuration. This encoding only deters casual shoulder surfing; numerous public tools reverse it instantly. It is not a one-way MD5 hash, which is what `enable secret` uses and is shown as type 5, and it is not AES, which applies to type 6 encryption with a configured master key. The command clearly did change the password from plaintext, so the last option is wrong."
   },
   {
     id: "sec-054",
@@ -797,7 +797,7 @@
       "The user is restricted to show commands defined at privilege level 15"
     ],
     answer: [0],
-    explanation: "Privilege level 15 is the highest IOS privilege level and corresponds to privileged EXEC mode, so a user assigned that level lands at the # prompt immediately after authenticating, with no enable password required. Default users at level 1 start in user EXEC mode and need the enable secret. Level 15 grants full access including configuration mode and viewing the running configuration, so the options describing restrictions are incorrect."
+    explanation: "Privilege level 15 is the highest IOS privilege level and corresponds to privileged EXEC mode, so a user assigned that level lands at the # prompt immediately after authenticating, with no enable password required. Default users at level 1 start in user EXEC mode and need the `enable secret`. Level 15 grants full access including configuration mode and viewing the running configuration, so the options describing restrictions are incorrect."
   },
   {
     id: "sec-055",
@@ -812,7 +812,7 @@
       "Replace the enable secret with an enable password for backward compatibility"
     ],
     answer: [0, 1],
-    explanation: "Restricting the vty lines to SSH removes plaintext Telnet from the management plane, and an access-class ACL limits management connections to approved administrative subnets. Enabling the unencrypted HTTP server adds an insecure management vector. Service password-encryption only applies reversible type 7 encoding and is not sufficient protection on its own, and replacing the hashed enable secret with the plaintext enable password weakens security instead of improving it."
+    explanation: "Restricting the vty lines to SSH removes plaintext Telnet from the management plane, and an `access-class` ACL limits management connections to approved administrative subnets. Enabling the unencrypted HTTP server adds an insecure management vector. `service password-encryption` only applies reversible type 7 encoding and is not sufficient protection on its own, and replacing the hashed `enable secret` with the plaintext `enable password` weakens security instead of improving it."
   },
   {
     id: "sec-056",
@@ -827,7 +827,7 @@
       "Create a local user account with the username command"
     ],
     answer: [0],
-    explanation: "RSA key pairs are named using the device hostname combined with the domain name, so IOS requires both a non-default hostname and an ip domain-name before the keys can be generated. The vty transport setting, SSH version, and local user accounts are all part of a complete SSH configuration, but none of them is a prerequisite for key generation, and the error message explicitly identifies the missing domain name."
+    explanation: "RSA key pairs are named using the device hostname combined with the domain name, so IOS requires both a non-default hostname and an `ip domain-name` before the keys can be generated. The vty transport setting, SSH version, and local user accounts are all part of a complete SSH configuration, but none of them is a prerequisite for key generation, and the error message explicitly identifies the missing domain name."
   },
   {
     id: "sec-057",
@@ -1095,7 +1095,7 @@
       "The administrator must supply the enable secret instead of a username"
     ],
     answer: [1],
-    explanation: "The method list group tacacs+ local tries the TACACS+ server group first and falls back to the next method only when the servers do not respond, so during the outage the local account admin is used. The fallback occurs only on server unreachability; if a reachable server returns a FAIL for bad credentials, the router does not move on to the local database. Access is never granted without authentication, and the enable secret governs privileged EXEC access, not the initial login method."
+    explanation: "The method list `group tacacs+ local` tries the TACACS+ server group first and falls back to the next method only when the servers do not respond, so during the outage the local account admin is used. The fallback occurs only on server unreachability; if a reachable server returns a FAIL for bad credentials, the router does not move on to the local database. Access is never granted without authentication, and the `enable secret` governs privileged EXEC access, not the initial login method."
   },
   {
     id: "sec-075",
@@ -1126,7 +1126,7 @@
       "The user is placed directly into user EXEC mode with no password"
     ],
     answer: [1],
-    explanation: "The login command tells the vty lines to authenticate with the line password, but no password command is present, so IOS rejects the session with the message password required, but none set. Authentication against local usernames would require login local instead of login. The enable secret protects privileged EXEC mode, not the initial line login, and IOS never bypasses authentication on vty lines that are configured with login."
+    explanation: "The `login` command tells the vty lines to authenticate with the line password, but no `password` command is present, so IOS rejects the session with the message password required, but none set. Authentication against local usernames would require `login local` instead of login. The `enable secret` protects privileged EXEC mode, not the initial line login, and IOS never bypasses authentication on vty lines that are configured with login."
   },
   {
     id: "sec-077",
@@ -1141,7 +1141,7 @@
       "ip access-list extended BRANCH-IN\n 5 permit tcp 10.10.20.0 0.0.0.255 host 172.16.30.9 eq 22"
     ],
     answer: [2],
-    explanation: "Inserting the entry at sequence 25 places it before the explicit deny ip any any at line 30, so the SSH traffic from host 10.10.20.77 is matched and permitted while every other line is untouched. Adding the statement at sequence 35, or appending it with no sequence number (which places it at the end), positions it after the deny any entry where it can never be matched. Permitting the entire 10.10.20.0/24 subnet at sequence 5 allows SSH from far more hosts than the single address the requirement specifies."
+    explanation: "Inserting the entry at sequence 25 places it before the explicit `deny ip any any` at line 30, so the SSH traffic from host 10.10.20.77 is matched and permitted while every other line is untouched. Adding the statement at sequence 35, or appending it with no sequence number (which places it at the end), positions it after the `deny any` entry where it can never be matched. Permitting the entire 10.10.20.0/24 subnet at sequence 5 allows SSH from far more hosts than the single address the requirement specifies."
   },
   {
     id: "sec-078",
@@ -1156,7 +1156,7 @@
       "access-class 5 in configured under line vty 0 4"
     ],
     answer: [3],
-    explanation: "The access-class command applies an ACL to the vty lines and filters only sessions destined to the router itself, so access-class 5 in permits SSH solely from 10.0.100.0/24 regardless of which interface the connection arrives on. Applying ip access-group 5 in on every interface would also filter transit traffic, breaking ordinary forwarding for other sources. The out direction on access-class restricts outbound connections that users initiate from the router, which does not address the requirement."
+    explanation: "The `access-class` command applies an ACL to the vty lines and filters only sessions destined to the router itself, so `access-class 5 in` permits SSH solely from 10.0.100.0/24 regardless of which interface the connection arrives on. Applying `ip access-group 5 in` on every interface would also filter transit traffic, breaking ordinary forwarding for other sources. The out direction on `access-class` restricts outbound connections that users initiate from the router, which does not address the requirement."
   },
   {
     id: "sec-079",
@@ -1172,7 +1172,7 @@
       "172.16.12.22"
     ],
     answer: [0, 3],
-    explanation: "The wildcard mask 0.0.3.255 leaves the last two bits of the third octet and the entire fourth octet unchecked, so the permit statement matches sources 172.16.4.0 through 172.16.7.255. Both 172.16.5.66 and 172.16.7.254 fall inside that block. The address 172.16.3.254 is just below the range, while 172.16.8.1 and 172.16.12.22 are above it, so all three are dropped by the explicit deny ip any any."
+    explanation: "The wildcard mask 0.0.3.255 leaves the last two bits of the third octet and the entire fourth octet unchecked, so the `permit` statement matches sources 172.16.4.0 through 172.16.7.255. Both 172.16.5.66 and 172.16.7.254 fall inside that block. The address 172.16.3.254 is just below the range, while 172.16.8.1 and 172.16.12.22 are above it, so all three are dropped by the explicit `deny ip any any`."
   },
   {
     id: "sec-080",
@@ -1187,7 +1187,7 @@
       "Enter clear mac address-table dynamic interface gigabitEthernet 0/5"
     ],
     answer: [2],
-    explanation: "A Secure-shutdown status means the port is err-disabled after a shutdown-mode violation, and without errdisable recovery the only way to restore it is to administratively shut and then no shut the interface. The aging timer shown is 0 and applies to secure MAC entries, not to err-disabled recovery, so the port never recovers on its own. Changing the violation mode affects future violations but does not re-enable a port that is already err-disabled, and clearing the dynamic MAC table has no effect on the err-disabled state."
+    explanation: "A Secure-shutdown status means the port is err-disabled after a shutdown-mode violation, and without `errdisable recovery` the only way to restore it is to administratively shut and then `no shut` the interface. The aging timer shown is 0 and applies to secure MAC entries, not to err-disabled recovery, so the port never recovers on its own. Changing the violation mode affects future violations but does not re-enable a port that is already err-disabled, and clearing the dynamic MAC table has no effect on the err-disabled state."
   },
   {
     id: "sec-081",
@@ -1217,7 +1217,7 @@
       "It rate-limits all traffic on the interface to 10 packets per second"
     ],
     answer: [0],
-    explanation: "The ip dhcp snooping limit rate command sets a ceiling on DHCP packets per second for the untrusted port, and when the rate is exceeded the switch err-disables the interface, cutting off the starvation attack at its source. The limit does not merely police the excess DHCP packets, which is why the drop-and-stay-up option is wrong, and it applies only to DHCP traffic rather than to all frames. Trust state is configured manually with ip dhcp snooping trust and is never assigned dynamically."
+    explanation: "The `ip dhcp snooping limit rate` command sets a ceiling on DHCP packets per second for the untrusted port, and when the rate is exceeded the switch err-disables the interface, cutting off the starvation attack at its source. The limit does not merely police the excess DHCP packets, which is why the drop-and-stay-up option is wrong, and it applies only to DHCP traffic rather than to all frames. Trust state is configured manually with `ip dhcp snooping trust` and is never assigned dynamically."
   },
   {
     id: "sec-083",
@@ -1232,7 +1232,7 @@
       "Disable DHCP snooping on VLAN 20 so the binding table is no longer consulted"
     ],
     answer: [0],
-    explanation: "DAI validates ARP packets received on untrusted ports against the local DHCP snooping binding table, and SW2 has no bindings for hosts that obtained their leases through SW1, so their legitimate ARP packets are dropped on the trunk. Because SW1 already inspects its own hosts, the inter-switch trunk should be configured with ip arp inspection trust, which is Cisco's recommended design for switch-to-switch links. Trusting all access ports would let any host poison ARP, an ARP access list for every DHCP client is unmanageable, and disabling DHCP snooping breaks DAI entirely."
+    explanation: "DAI validates ARP packets received on untrusted ports against the local DHCP snooping binding table, and SW2 has no bindings for hosts that obtained their leases through SW1, so their legitimate ARP packets are dropped on the trunk. Because SW1 already inspects its own hosts, the inter-switch trunk should be configured with `ip arp inspection trust`, which is Cisco's recommended design for switch-to-switch links. Trusting all access ports would let any host poison ARP, an ARP access list for every DHCP client is unmanageable, and disabling DHCP snooping breaks DAI entirely."
   },
   {
     id: "sec-084",
@@ -1336,6 +1336,6 @@
       "Only 3 concurrent vty sessions are allowed, each limited to 300 seconds"
     ],
     answer: [2],
-    explanation: "The login block-for command mitigates brute-force and dictionary attacks: when the threshold of 3 failed attempts within 60 seconds is reached, the router enters a quiet period of 300 seconds during which it refuses login connections, except from sources permitted by an optional quiet-mode ACL. The protection is device-wide rather than per-account, so the account-lockout option is wrong. It introduces no per-prompt delay and has nothing to do with limiting concurrent vty sessions or session duration."
+    explanation: "The `login block-for` command mitigates brute-force and dictionary attacks: when the threshold of 3 failed attempts within 60 seconds is reached, the router enters a quiet period of 300 seconds during which it refuses login connections, except from sources permitted by an optional `quiet-mode` ACL. The protection is device-wide rather than per-account, so the account-lockout option is wrong. It introduces no per-prompt delay and has nothing to do with limiting concurrent vty sessions or session duration."
   }
 );

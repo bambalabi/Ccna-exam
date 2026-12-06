@@ -25,7 +25,8 @@ function makeEl() {
     style: {},
     dataset: {},
     textContent: "",
-    innerHTML: "",
+    className: "",
+    title: "",
     value: "",
     disabled: false,
     draggable: false,
@@ -36,6 +37,11 @@ function makeEl() {
     querySelector() { return makeEl(); },
     querySelectorAll() { return []; },
   };
+  // setting innerHTML (only ever to "") clears the element, as in a browser
+  Object.defineProperty(el, "innerHTML", {
+    get() { return ""; },
+    set() { el.children = []; },
+  });
   return el;
 }
 
@@ -50,6 +56,7 @@ const sandbox = {
   document: {
     getElementById: getEl,
     createElement: () => makeEl(),
+    createTextNode: (text) => ({ textContent: text }),
     querySelector: () => makeEl(),
     querySelectorAll: () => [],
     addEventListener() {},
@@ -73,7 +80,9 @@ const sources = [
   "js/storage.js",
   "js/timer.js",
   "js/scoring.js",
+  "js/highlight.js",
   "js/exam.js",
+  "js/review.js",
 ].map(read).join("\n");
 
 const harness = `
@@ -152,7 +161,79 @@ for (const mode of ["exam", "practice"]) {
 Exam.start({ count: 20, mode: "exam", domains: ["Network Fundamentals"] }, () => {});
 assert(Exam.inProgress(), "topic-restricted exam should be in progress");
 
-console.log("exam-logic tests passed: sampling, shuffling remap (600/600), render smoke (both modes)");
+// --- highlighting: backtick commands + curated abbreviations ---
+const toks = (t) => Highlight.tokenize(t).map((k) => k.type + ":" + k.text);
+assert(JSON.stringify(toks("Use \x60show ip route\x60 to check OSPF.")) ===
+  JSON.stringify(["text:Use ", "cmd:show ip route", "text: to check ", "abbr:OSPF", "text:."]),
+  "tokenize basic: " + JSON.stringify(toks("Use \x60show ip route\x60 to check OSPF.")));
+assert(toks("VLANs and IPv6, not IP").join("|") === "abbr:VLANs|text: and |abbr:IPv6|text:, not |abbr:IP",
+  "plural / longest-match abbreviations: " + toks("VLANs and IPv6, not IP").join("|"));
+assert(toks("SW1, FE80::1, EXSTART").every((t) => t.startsWith("text:")),
+  "hostnames, hex and OSPF states must not be abbreviations");
+assert(toks("per-VLAN TACACS+ OSPF-learned").filter((t) => t.startsWith("abbr:")).join("|") ===
+  "abbr:VLAN|abbr:TACACS+|abbr:OSPF", "hyphenated abbreviations: " + toks("per-VLAN TACACS+ OSPF-learned").join("|"));
+assert(toks("a \x60b").join("|") === "text:a |text:\x60b", "unbalanced backtick stays text");
+for (const q of bank) {
+  const parts = Highlight.tokenize(q.explanation);
+  assert(parts.map((p) => p.text).join("") === q.explanation.replace(/\x60/g, ""), "lossy tokenize " + q.id);
+  assert(parts.every((p) => p.type !== "abbr" || p.title), "abbreviation without expansion in " + q.id);
+}
+assert(bank.some((q) => Highlight.tokenize(q.explanation).some((p) => p.type === "cmd")), "no commands marked in bank");
+
+// --- practice mode: Review Answer reveals right/wrong + explanation and locks the answer ---
+Exam.bindControls();
+const el = (id) => document.getElementById(id);
+const click = (node) => (node.listeners.click || []).forEach((fn) => fn({ stopPropagation() {} }));
+let checkedSingle = 0;
+let checkedDD = 0;
+for (let attempt = 0; attempt < 5 && (!checkedSingle || !checkedDD); attempt++) {
+  Exam.start({ count: 40, mode: "practice" }, () => {});
+  for (let n = 0; n < 40; n++) {
+    const instr = el("question-instruction").textContent;
+    const check = el("check-btn");
+    assert(!check.classList.contains("hidden"), "practice: Review Answer button should be visible");
+    assert(check.disabled, "practice: Review Answer must be disabled before answering");
+    if (instr === "Select one answer.") {
+      click(el("answer-area").children[0]); // pick option A
+      assert(!check.disabled, "practice: Review Answer should enable after picking an answer");
+      click(check);
+      const fb = el("answer-feedback");
+      assert(!fb.classList.contains("hidden"), "practice: feedback should be shown after Review Answer");
+      const optA = el("answer-area").children[0];
+      const aIsCorrect = optA.className.includes("is-correct");
+      const verdict = fb.children[0].textContent;
+      assert(verdict === (aIsCorrect ? "✓ Correct" : "✗ Incorrect"), "practice: verdict mismatch: " + verdict);
+      const expl = fb.children[fb.children.length - 1];
+      assert(expl.className === "explanation" && expl.children.length > 1, "practice: explanation missing");
+      assert(check.classList.contains("hidden"), "practice: Review Answer should hide once used");
+      assert(!(optA.listeners.click || []).length, "practice: revealed options must be locked");
+      checkedSingle++;
+    } else if (instr.startsWith("Drag and drop") && !checkedDD) {
+      // fill every slot (pool items in order), then check
+      for (let guard = 0; guard < 10 && check.disabled; guard++) {
+        const wrap = el("answer-area").children[1];
+        const pool = wrap.children[0].children.slice(1);
+        const targets = wrap.children[1].children.slice(1);
+        const empty = targets.find((t) => t.children[1].children[0].className === "dd-slot-empty");
+        click(pool[0]);
+        click(empty);
+      }
+      assert(!check.disabled, "practice: Review Answer should enable once all targets are filled");
+      click(check);
+      assert(!el("answer-feedback").classList.contains("hidden"), "practice: dd feedback missing");
+      assert(el("answer-area").children[0].className === "review-dd-table", "practice: dd result table missing");
+      checkedDD++;
+    }
+    click(el("next-btn"));
+  }
+}
+assert(checkedSingle > 0 && checkedDD > 0, "practice: did not exercise single and drag-and-drop Review Answer");
+
+// exam mode never offers Review Answer
+Exam.start({ count: 10, mode: "exam" }, () => {});
+assert(el("check-btn").classList.contains("hidden"), "exam mode must not show Review Answer");
+
+console.log("exam-logic tests passed: sampling, shuffling remap (600/600), render smoke (both modes), highlighting, practice Review Answer");
 `;
 
 new Function(

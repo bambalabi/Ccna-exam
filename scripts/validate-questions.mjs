@@ -128,6 +128,13 @@ for (const spec of EXPECTED) {
 
     if (!q.explanation || typeof q.explanation !== "string" || q.explanation.trim().length < 80) {
       err(`${where}: explanation missing or too short (<80 chars)`);
+    } else {
+      // IOS commands are marked with backticks: `show ip route`
+      const parts = q.explanation.split("`");
+      if (parts.length % 2 === 0) err(`${where}: unbalanced backtick in explanation`);
+      else if (parts.some((p, i) => i % 2 === 1 && (!p.trim() || p !== p.trim()))) {
+        err(`${where}: empty or space-padded \`command\` span in explanation`);
+      }
     }
   });
 }
