@@ -70,7 +70,7 @@
               <input type="radio" name="exam-mode" value="practice">
               <div>
                 <strong>Practice mode</strong>
-                <small>Move freely between questions, flag for review, change answers before submitting.</small>
+                <small>Move freely between questions, flag for review, and click Review Answer to see right away whether you are right, with the explanation.</small>
               </div>
             </label>
           </div>
@@ -114,10 +114,12 @@
           <div id="question-text" class="question-text"></div>
           <pre id="question-exhibit" class="exhibit hidden"></pre>
           <div id="answer-area" class="answer-area"></div>
+          <div id="answer-feedback" class="answer-feedback hidden" aria-live="polite"></div>
           <div class="question-actions">
             <button id="prev-btn" class="btn btn-ghost hidden">&larr; Previous</button>
             <span class="spacer"></span>
             <button id="end-exam-btn" class="btn btn-danger-ghost">End Exam</button>
+            <button id="check-btn" class="btn btn-check hidden" disabled>Review Answer</button>
             <button id="next-btn" class="btn btn-primary">Next &rarr;</button>
           </div>
         </div>
@@ -126,6 +128,8 @@
           <div id="palette-grid" class="palette-grid"></div>
           <div class="palette-legend">
             <span><i class="dot dot-answered"></i> Answered</span>
+            <span><i class="dot dot-correct"></i> Reviewed: correct</span>
+            <span><i class="dot dot-wrong"></i> Reviewed: incorrect</span>
             <span><i class="dot dot-flagged"></i> Flagged</span>
             <span><i class="dot dot-blank"></i> Unanswered</span>
           </div>
@@ -281,6 +285,7 @@
   <script src="js/storage.js"></script>
   <script src="js/timer.js"></script>
   <script src="js/scoring.js"></script>
+  <script src="js/highlight.js"></script>
   <script src="js/exam.js"></script>
   <script src="js/review.js"></script>
   <script src="js/guide.js"></script>

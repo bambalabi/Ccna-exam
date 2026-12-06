@@ -12,7 +12,7 @@
       "Configure an ip nat outside source list command for return traffic"
     ],
     answer: [0],
-    explanation: "The pool contains only two global addresses, and without the overload keyword each inside host consumes one address exclusively (one-to-one dynamic NAT), so only two hosts can be translated at a time. Adding overload enables PAT, which multiplexes many inside hosts onto the pool addresses using unique source ports. The ACL already matches the LAN, so widening the wildcard changes nothing. The pool netmask does not limit concurrent users, and ip nat outside source translates outside addresses, which is unrelated to this problem."
+    explanation: "The pool contains only two global addresses, and without the `overload` keyword each inside host consumes one address exclusively (one-to-one dynamic NAT), so only two hosts can be translated at a time. Adding overload enables PAT, which multiplexes many inside hosts onto the pool addresses using unique source ports. The ACL already matches the LAN, so widening the wildcard changes nothing. The pool netmask does not limit concurrent users, and `ip nat outside source` translates outside addresses, which is unrelated to this problem."
   },
   {
     id: "ips-002",
@@ -56,7 +56,7 @@
       "Configure a NAT pool containing 203.0.113.10 and bind it to the static entry"
     ],
     answer: [0],
-    explanation: "NAT only operates on packets that cross from an interface marked ip nat inside to one marked ip nat outside (or vice versa). Neither interface in the exhibit carries a NAT role, so the translation rule is never applied. Static NAT does not use an access list or a pool; ACLs and pools belong to dynamic NAT. The ip nat outside source command translates the addresses of outside hosts, which is the wrong direction for publishing an internal server."
+    explanation: "NAT only operates on packets that cross from an interface marked `ip nat inside` to one marked `ip nat outside` (or vice versa). Neither interface in the exhibit carries a NAT role, so the translation rule is never applied. Static NAT does not use an access list or a pool; ACLs and pools belong to dynamic NAT. The `ip nat outside source` command translates the addresses of outside hosts, which is the wrong direction for publishing an internal server."
   },
   {
     id: "ips-005",
@@ -85,7 +85,7 @@
       "An increased DHCP lease time on the internal scope"
     ],
     answer: [0, 1],
-    explanation: "Interface-based PAT needs an ACL to define which inside local addresses are translated and a single ip nat inside source list command that references the outside interface with the overload keyword. No pool is needed because the interface address itself is used, and PAT specifically avoids the one-address-per-host requirement by tracking source ports. ip nat outside source static translates outside addresses and is unrelated, and DHCP lease timers have nothing to do with NAT."
+    explanation: "Interface-based PAT needs an ACL to define which inside local addresses are translated and a single `ip nat inside source list` command that references the outside interface with the `overload` keyword. No pool is needed because the interface address itself is used, and PAT specifically avoids the one-address-per-host requirement by tracking source ports. `ip nat outside source static` translates outside addresses and is unrelated, and DHCP lease timers have nothing to do with NAT."
   },
   {
     id: "ips-007",
@@ -100,7 +100,7 @@
       "ip nat inside is configured on the wrong interface type for PAT"
     ],
     answer: [0],
-    explanation: "The ACL permits 192.168.10.0/24, but the hosts reside in 192.168.20.0/24, so their packets never match the translation rule and no entries are created. The overload keyword does the opposite of limiting hosts; it lets many hosts share pool addresses through PAT. The pool netmask describes the pool's own subnet, not the LAN, so it does not need to match the inside network. PAT works on any interface type, so the inside designation on a Gigabit interface is valid."
+    explanation: "The ACL permits 192.168.10.0/24, but the hosts reside in 192.168.20.0/24, so their packets never match the translation rule and no entries are created. The `overload` keyword does the opposite of limiting hosts; it lets many hosts share pool addresses through PAT. The pool netmask describes the pool's own subnet, not the LAN, so it does not need to match the inside network. PAT works on any interface type, so the inside designation on a Gigabit interface is valid."
   },
   {
     id: "ips-008",
@@ -157,7 +157,7 @@
       "clear ip nat translation static"
     ],
     answer: [0],
-    explanation: "Active dynamic entries persist until they time out, so policy changes do not affect established sessions; clear ip nat translation * flushes all dynamic entries at once so new traffic is evaluated against the updated configuration. clear ip nat statistics only resets hit and miss counters and leaves translations intact. Removing the NAT statement disrupts the entire NAT service rather than just clearing the table. Static translations come from configuration and cannot be cleared this way; they must be removed with the no form of the static command."
+    explanation: "Active dynamic entries persist until they time out, so policy changes do not affect established sessions; `clear ip nat translation *` flushes all dynamic entries at once so new traffic is evaluated against the updated configuration. `clear ip nat statistics` only resets hit and miss counters and leaves translations intact. Removing the NAT statement disrupts the entire NAT service rather than just clearing the table. Static translations come from configuration and cannot be cleared this way; they must be removed with the `no` form of the `static` command."
   },
   {
     id: "ips-012",
@@ -172,7 +172,7 @@
       "The WAN subnet mask of /30 does not provide enough addresses for PAT"
     ],
     answer: [0],
-    explanation: "The LAN interface where private hosts reside must be ip nat inside and the WAN-facing interface must be ip nat outside; here they are reversed, so packets from the LAN never traverse an inside-to-outside path and the translation rule is never triggered. The ACL correctly identifies the inside local subnet, which is exactly what it should match. Interface overload is the standard PAT configuration, so that combination is valid, and PAT needs only the single WAN address, so a /30 is sufficient."
+    explanation: "The LAN interface where private hosts reside must be `ip nat inside` and the WAN-facing interface must be `ip nat outside`; here they are reversed, so packets from the LAN never traverse an inside-to-outside path and the translation rule is never triggered. The ACL correctly identifies the inside local subnet, which is exactly what it should match. Interface overload is the standard PAT configuration, so that combination is valid, and PAT needs only the single WAN address, so a /30 is sufficient."
   },
   {
     id: "ips-013",
@@ -207,7 +207,7 @@
       "Expand the access list so it matches more internal subnets"
     ],
     answer: [0, 1],
-    explanation: "Both solutions introduce port-based multiplexing: adding overload to the pool statement turns the 10 addresses into PAT capacity for thousands of sessions, and using the outside interface with overload accomplishes the same with a single address. Static NAT for 200 users would require 200 public addresses, which the company does not have. Lowering timeouts only recycles the same 10 addresses faster and still cannot support 200 simultaneous users. Expanding the ACL increases the number of hosts requesting translation, making the exhaustion worse."
+    explanation: "Both solutions introduce port-based multiplexing: adding overload to the `pool` statement turns the 10 addresses into PAT capacity for thousands of sessions, and using the outside interface with overload accomplishes the same with a single address. Static NAT for 200 users would require 200 public addresses, which the company does not have. Lowering timeouts only recycles the same 10 addresses faster and still cannot support 200 simultaneous users. Expanding the ACL increases the number of hosts requesting translation, making the exhaustion worse."
   },
   {
     id: "ips-015",
@@ -222,7 +222,7 @@
       "R1 is three hops from 203.0.113.8 in the routing topology"
     ],
     answer: [0],
-    explanation: "A device's stratum is one greater than that of its reference, so a synchronized stratum 3 router must be learning time from a stratum 2 server, in this case 203.0.113.8. A router serving time from its own internal clock via ntp master would show a reference of 127.127.1.1, not an external address. Only stratum 16 indicates an unsynchronized device; a stratum 3 router can absolutely serve time to downstream clients, which would then become stratum 4. NTP stratum counts time-distribution hops from the reference clock, not router hops in the IP topology."
+    explanation: "A device's stratum is one greater than that of its reference, so a synchronized stratum 3 router must be learning time from a stratum 2 server, in this case 203.0.113.8. A router serving time from its own internal clock via `ntp master` would show a reference of 127.127.1.1, not an external address. Only stratum 16 indicates an unsynchronized device; a stratum 3 router can absolutely serve time to downstream clients, which would then become stratum 4. NTP stratum counts time-distribution hops from the reference clock, not router hops in the IP topology."
   }
 );
 
@@ -240,7 +240,7 @@
       "R2 is unsynchronized because any stratum above 4 is invalid"
     ],
     answer: [0],
-    explanation: "The reference address 127.127.1.1 is the internal pseudo-clock that IOS uses when ntp master is configured, and stratum 8 is the default stratum assigned by that command. The address is not a remote device; 127.x.x.x addresses are local to the router itself. There is no automatic fallback mechanism that changes a router's stratum when a server is unreachable; an unsynchronized router reports stratum 16. Strata 1 through 15 are all valid synchronized values, so stratum 8 does not imply a failure."
+    explanation: "The reference address 127.127.1.1 is the internal pseudo-clock that IOS uses when `ntp master` is configured, and stratum 8 is the default stratum assigned by that command. The address is not a remote device; 127.x.x.x addresses are local to the router itself. There is no automatic fallback mechanism that changes a router's stratum when a server is unreachable; an unsynchronized router reports stratum 16. Strata 1 through 15 are all valid synchronized values, so stratum 8 does not imply a failure."
   },
   {
     id: "ips-017",
@@ -284,7 +284,7 @@
       "clock set 10.0.0.5"
     ],
     answer: [0],
-    explanation: "The ntp server command creates a client association in which the local router synchronizes to the specified server, a strictly one-way relationship. ntp peer creates a symmetric association where either device may adjust to the other, which violates the requirement that R3 never supply time to the server. ntp master takes a stratum number, not an IP address, and would make the router an authoritative source from its internal clock. clock set manually configures the time once and provides no ongoing synchronization at all."
+    explanation: "The `ntp server` command creates a client association in which the local router synchronizes to the specified server, a strictly one-way relationship. `ntp peer` creates a symmetric association where either device may adjust to the other, which violates the requirement that R3 never supply time to the server. `ntp master` takes a stratum number, not an IP address, and would make the router an authoritative source from its internal clock. `clock set` manually configures the time once and provides no ongoing synchronization at all."
   },
   {
     id: "ips-020",
@@ -356,7 +356,7 @@
       "Syslog (port 514)"
     ],
     answer: [0, 1],
-    explanation: "By default the helper address relays eight UDP services, including TFTP (69), DNS (53), time (37), TACACS (49), NetBIOS name and datagram services (137/138), and BOOTP server and client (67/68). SNMP and syslog are UDP services but are not in the default forwarded list, making them attractive distractors. HTTP runs over TCP and broadcasts are not used for it, so it could never be relayed by this mechanism. Additional UDP ports can be added or removed with the ip forward-protocol udp command."
+    explanation: "By default the helper address relays eight UDP services, including TFTP (69), DNS (53), time (37), TACACS (49), NetBIOS name and datagram services (137/138), and BOOTP server and client (67/68). SNMP and syslog are UDP services but are not in the default forwarded list, making them attractive distractors. HTTP runs over TCP and broadcasts are not used for it, so it could never be relayed by this mechanism. Additional UDP ports can be added or removed with the `ip forward-protocol udp` command."
   },
   {
     id: "ips-025",
@@ -386,7 +386,7 @@
       "ip helper-address 10.1.1.53"
     ],
     answer: [0],
-    explanation: "The router is attempting DNS resolution but, lacking a configured name server, it broadcasts the query to 255.255.255.255, which fails; ip name-server points the router at a real DNS server so lookups succeed. no ip domain-lookup is the classic distractor: it disables resolution entirely, which stops the broadcast attempts but makes pinging by name permanently impossible. A DHCP pool hands out addresses to clients and does not give the router resolution capability. ip helper-address relays client broadcasts on an interface and does not configure the router's own DNS client."
+    explanation: "The router is attempting DNS resolution but, lacking a configured name server, it broadcasts the query to 255.255.255.255, which fails; `ip name-server` points the router at a real DNS server so lookups succeed. `no ip domain-lookup` is the classic distractor: it disables resolution entirely, which stops the broadcast attempts but makes pinging by name permanently impossible. A DHCP pool hands out addresses to clients and does not give the router resolution capability. `ip helper-address` relays client broadcasts on an interface and does not configure the router's own DNS client."
   },
   {
     id: "ips-027",
@@ -480,7 +480,7 @@
       "All messages, because logging trap sets the display format rather than a filter"
     ],
     answer: [0],
-    explanation: "The logging trap command sets the maximum severity number sent to syslog servers, and a configured level always includes all numerically lower (more severe) levels. With warnings (level 4), the router sends emergencies (0) through warnings (4). The level is a ceiling, not an exact match, so the router does not send only level 4. Levels 5 through 7 are less severe than the threshold and are suppressed, and logging trap absolutely acts as a filter rather than a display format."
+    explanation: "The `logging trap` command sets the maximum severity number sent to syslog servers, and a configured level always includes all numerically lower (more severe) levels. With warnings (level 4), the router sends emergencies (0) through warnings (4). The level is a ceiling, not an exact match, so the router does not send only level 4. Levels 5 through 7 are less severe than the threshold and are suppressed, and `logging trap` absolutely acts as a filter rather than a display format."
   },
   {
     id: "ips-033",
@@ -509,7 +509,7 @@
       "The syslog server at 192.0.2.50 is intercepting messages before they reach the console"
     ],
     answer: [0],
-    explanation: "The output explicitly shows Console logging: disabled, so no messages of any severity are printed to the console line. Buffer logging at informational (level 6) actually includes severity 3 messages, which is why 211 messages were stored. The terminal monitor command applies to vty (Telnet/SSH) sessions, not to the console, which displays messages by default when console logging is enabled. Logging destinations are independent, so forwarding to a syslog server never suppresses console output."
+    explanation: "The output explicitly shows Console logging: disabled, so no messages of any severity are printed to the console line. Buffer logging at informational (level 6) actually includes severity 3 messages, which is why 211 messages were stored. The `terminal monitor` command applies to vty (Telnet/SSH) sessions, not to the console, which displays messages by default when console logging is enabled. Logging destinations are independent, so forwarding to a syslog server never suppresses console output."
   },
   {
     id: "ips-035",
@@ -540,7 +540,7 @@
       "The network statement must specify a /25 mask to allow off-subnet traffic"
     ],
     answer: [0],
-    explanation: "Without a default-router option in the pool, DHCP clients receive an address and mask but no default gateway, so they can only reach hosts on the local subnet. Excluding 10.20.30.1 through .10 simply prevents those addresses from being leased; it has nothing to do with what gateway the clients learn. A DNS server on the local subnet is perfectly valid and would not block routed traffic, and the mask in the network statement defines the pool scope rather than off-subnet reachability."
+    explanation: "Without a `default-router` option in the pool, DHCP clients receive an address and mask but no default gateway, so they can only reach hosts on the local subnet. Excluding 10.20.30.1 through .10 simply prevents those addresses from being leased; it has nothing to do with what gateway the clients learn. A DNS server on the local subnet is perfectly valid and would not block routed traffic, and the mask in the `network` statement defines the pool scope rather than off-subnet reachability."
   },
   {
     id: "ips-037",
@@ -555,7 +555,7 @@
       "192.168.5.254"
     ],
     answer: [0],
-    explanation: "An IOS DHCP server hands out the lowest available address in the pool, but the excluded-address command removes 192.168.5.1 through 192.168.5.49 from consideration, making 192.168.5.50 the first assignable address. The gateway 192.168.5.1 is inside the excluded range, which is exactly why exclusions exist: to protect statically assigned addresses such as routers and servers. The server does not begin at .2 because that address is also excluded, and it does not allocate from the top of the range downward."
+    explanation: "An IOS DHCP server hands out the lowest available address in the pool, but the `excluded-address` command removes 192.168.5.1 through 192.168.5.49 from consideration, making 192.168.5.50 the first assignable address. The gateway 192.168.5.1 is inside the excluded range, which is exactly why exclusions exist: to protect statically assigned addresses such as routers and servers. The server does not begin at .2 because that address is also excluded, and it does not allocate from the top of the range downward."
   },
   {
     id: "ips-038",
@@ -570,7 +570,7 @@
       "Relay forwarding of client broadcasts, using the ip helper-address command"
     ],
     answer: [0, 1, 2],
-    explanation: "Inside dhcp pool configuration mode you define the served subnet with network, the gateway with default-router, and name resolution with dns-server, along with options such as lease and domain-name. The ip dhcp excluded-address command is entered in global configuration mode, outside the pool, even though it affects which pool addresses are leased. The ip helper-address command belongs on the interface of a relay agent facing the clients and is unrelated to building a local server pool."
+    explanation: "Inside dhcp pool configuration mode you define the served subnet with `network`, the gateway with `default-router`, and name resolution with `dns-server`, along with options such as `lease` and `domain-name`. The `ip dhcp excluded-address` command is entered in global configuration mode, outside the pool, even though it affects which pool addresses are leased. The `ip helper-address` command belongs on the interface of a relay agent facing the clients and is unrelated to building a local server pool."
   },
   {
     id: "ips-039",
@@ -585,7 +585,7 @@
       "These addresses were manually excluded with the ip dhcp excluded-address command"
     ],
     answer: [0],
-    explanation: "A conflict entry means the server or a client discovered the address was already taken, either because the server received a ping reply before offering it or a client detected a duplicate via gratuitous ARP and sent a DHCPDECLINE. Conflicted addresses stay out of the pool until an administrator issues clear ip dhcp conflict. Expired leases appear nowhere in this table because they simply return to availability, DHCP has no client authentication step that would create these records, and manually excluded addresses are shown in the running configuration, not in the conflict table."
+    explanation: "A conflict entry means the server or a client discovered the address was already taken, either because the server received a ping reply before offering it or a client detected a duplicate via gratuitous ARP and sent a DHCPDECLINE. Conflicted addresses stay out of the pool until an administrator issues `clear ip dhcp conflict`. Expired leases appear nowhere in this table because they simply return to availability, DHCP has no client authentication step that would create these records, and manually excluded addresses are shown in the running configuration, not in the conflict table."
   },
   {
     id: "ips-040",
@@ -599,7 +599,7 @@
       "30 days, with renewal attempts every 4 hours"
     ],
     answer: [0],
-    explanation: "The lease command takes its arguments in the order days, hours, minutes, so lease 0 4 30 grants a lease of 0 days, 4 hours, and 30 minutes. The values are not hours/minutes/seconds, so 4 minutes 30 seconds is wrong, and reading the fields in reverse order produces the incorrect 30-day interpretation. Renewal timing is derived automatically (clients attempt renewal at half the lease time) rather than being a separate argument of this command."
+    explanation: "The `lease` command takes its arguments in the order days, hours, minutes, so `lease 0 4 30` grants a lease of 0 days, 4 hours, and 30 minutes. The values are not hours/minutes/seconds, so 4 minutes 30 seconds is wrong, and reading the fields in reverse order produces the incorrect 30-day interpretation. Renewal timing is derived automatically (clients attempt renewal at half the lease time) rather than being a separate argument of this command."
   },
   {
     id: "ips-041",
@@ -702,7 +702,7 @@
       "Configure an enable password on the console line"
     ],
     answer: [0, 1, 2],
-    explanation: "The RSA key pair is named from the combination of hostname and domain name, so both must be set before crypto key generate rsa succeeds, and the key itself is what allows the SSH server to start. Together with a user database and transport input ssh on the vty lines, these are the classic prerequisites. Enabling Telnet is not required and actually weakens security since it transmits credentials in cleartext, and an enable password on the console has no bearing on whether the SSH server can run."
+    explanation: "The RSA key pair is named from the combination of hostname and domain name, so both must be set before `crypto key generate rsa` succeeds, and the key itself is what allows the SSH server to start. Together with a user database and `transport input ssh` on the vty lines, these are the classic prerequisites. Enabling Telnet is not required and actually weakens security since it transmits credentials in cleartext, and an `enable password` on the console has no bearing on whether the SSH server can run."
   },
   {
     id: "ips-048",
@@ -717,7 +717,7 @@
       "Regenerate the RSA keys with a larger modulus"
     ],
     answer: [0],
-    explanation: "The vty lines accept only Telnet because of transport input telnet, so incoming SSH sessions are rejected at the line even though the SSH server itself is operational; changing the transport to ssh (or ssh telnet during migration) resolves it. The domain name is already configured and the keys were generated successfully, so neither needs to change. An enable secret controls access to privileged EXEC mode after login and does not gate the initial SSH connection, and the key modulus affects which SSH versions and key strengths are supported, not whether the line accepts the protocol."
+    explanation: "The vty lines accept only Telnet because of `transport input telnet`, so incoming SSH sessions are rejected at the line even though the SSH server itself is operational; changing the transport to ssh (or ssh telnet during migration) resolves it. The domain name is already configured and the keys were generated successfully, so neither needs to change. An `enable secret` controls access to privileged EXEC mode after login and does not gate the initial SSH connection, and the key modulus affects which SSH versions and key strengths are supported, not whether the line accepts the protocol."
   },
   {
     id: "ips-049",
@@ -732,7 +732,7 @@
       "Configure the same password as the enable secret"
     ],
     answer: [0],
-    explanation: "SSH always performs username-based authentication, so a vty configured with login and only a line password cannot validate SSH sessions; the router needs login local (or AAA) plus a username/secret pair in its local database. The authentication timeout controls how long a user has to log in, not whether credentials can be checked. Re-enabling Telnet would restore an insecure protocol instead of fixing SSH, and the enable secret protects privileged EXEC mode rather than the initial login."
+    explanation: "SSH always performs username-based authentication, so a vty configured with login and only a line password cannot validate SSH sessions; the router needs `login local` (or AAA) plus a username/secret pair in its local database. The authentication timeout controls how long a user has to log in, not whether credentials can be checked. Re-enabling Telnet would restore an insecure protocol instead of fixing SSH, and the `enable secret` protects privileged EXEC mode rather than the initial login."
   },
   {
     id: "ips-050",
@@ -747,7 +747,7 @@
       "ip ssh authentication-retries 2"
     ],
     answer: [0],
-    explanation: "Version 1.99 means the SSH server is negotiating both version 1 and version 2 with clients, which violates a v2-only policy; the ip ssh version 2 command restricts the server so the output reads version 2.0. The transport input ssh command limits which protocols the vty lines accept but does not influence the SSH protocol version negotiated. Regenerating a larger key strengthens the key pair (and a sufficiently large key is a prerequisite for v2) but, by itself, does not disable v1 negotiation here since SSH is already running, and changing the retry count only alters how many login attempts are allowed."
+    explanation: "Version 1.99 means the SSH server is negotiating both version 1 and version 2 with clients, which violates a v2-only policy; the `ip ssh version 2` command restricts the server so the output reads version 2.0. The `transport input ssh` command limits which protocols the vty lines accept but does not influence the SSH protocol version negotiated. Regenerating a larger key strengthens the key pair (and a sufficiently large key is a prerequisite for v2) but, by itself, does not disable v1 negotiation here since SSH is already running, and changing the retry count only alters how many login attempts are allowed."
   },
   {
     id: "ips-051",
@@ -790,7 +790,7 @@
       "Set the configuration register to 0x2100 to force the new image to load"
     ],
     answer: [0],
-    explanation: "The boot system flash:filename command, saved to the startup configuration, tells the bootstrap exactly which image to load at the next reload, making the upgrade deterministic. Deleting the old image is risky and unnecessary; keeping it provides a fallback, and without a boot statement the router would simply load the first valid image it finds, which may or may not be the new one. NVRAM stores the startup configuration and is far too small for an IOS image, and configuration register 0x2100 boots the router into ROMMON instead of a normal IOS image."
+    explanation: "The `boot system flash:filename` command, saved to the startup configuration, tells the bootstrap exactly which image to load at the next reload, making the upgrade deterministic. Deleting the old image is risky and unnecessary; keeping it provides a fallback, and without a `boot` statement the router would simply load the first valid image it finds, which may or may not be the new one. NVRAM stores the startup configuration and is far too small for an IOS image, and configuration register 0x2100 boots the router into ROMMON instead of a normal IOS image."
   },
   {
     id: "ips-054",
@@ -819,7 +819,7 @@
       "The router sets its hardware calendar from a stratum 4 atomic reference"
     ],
     answer: [0],
-    explanation: "The ntp master command makes a router act as an authoritative time source based on its internal clock, and the argument sets the stratum value it advertises to clients, in this case 4. It does not cause the router to hunt for an external stratum 4 server; configuring an upstream source requires the ntp server command instead. The number is not a client connection limit, and the router has no link to an atomic reference, which is precisely why this approach is a fallback when real time sources are unreachable."
+    explanation: "The `ntp master` command makes a router act as an authoritative time source based on its internal clock, and the argument sets the stratum value it advertises to clients, in this case 4. It does not cause the router to hunt for an external stratum 4 server; configuring an upstream source requires the `ntp server` command instead. The number is not a client connection limit, and the router has no link to an atomic reference, which is precisely why this approach is a fallback when real time sources are unreachable."
   },
   {
     id: "ips-056",
@@ -833,7 +833,7 @@
       "Reliable transport by replacing UDP with TCP"
     ],
     answer: [0, 1],
-    explanation: "SNMPv3 introduces a user-based security model in which the auth option validates users with MD5 or SHA hashes and the priv option encrypts the payload, protections that community-based SNMPv2c cannot offer because its community strings travel in cleartext. Informs were introduced in SNMPv2 and exist in both v2c and v3, so they are not a v3 exclusive. Both versions continue to run over UDP (161 for polling, 162 for notifications); SNMPv3 does not change the transport protocol."
+    explanation: "SNMPv3 introduces a user-based security model in which the `auth` option validates users with MD5 or SHA hashes and the `priv` option encrypts the payload, protections that community-based SNMPv2c cannot offer because its community strings travel in cleartext. Informs were introduced in SNMPv2 and exist in both v2c and v3, so they are not a v3 exclusive. Both versions continue to run over UDP (161 for polling, 162 for notifications); SNMPv3 does not change the transport protocol."
   },
   {
     id: "ips-057",

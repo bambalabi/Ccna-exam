@@ -97,6 +97,8 @@ const Exam = (() => {
       questions,
       answers: questions.map(() => null),
       flags: questions.map(() => false),
+      revealed: questions.map(() => false), // practice mode: answer checked and locked
+
       current: 0,
       durationSec,
       finished: false,
@@ -108,6 +110,7 @@ const Exam = (() => {
     $("palette").classList.toggle("hidden", state.mode !== "practice");
     $("prev-btn").classList.toggle("hidden", state.mode !== "practice");
     $("flag-btn").classList.toggle("hidden", state.mode !== "practice");
+    $("check-btn").classList.toggle("hidden", state.mode !== "practice");
     $("exam-progress").classList.remove("hidden");
 
     Timer.start(durationSec, () => finish(true));
@@ -155,11 +158,119 @@ const Exam = (() => {
     const q = currentQuestion();
     const area = $("answer-area");
     area.innerHTML = "";
-    if (q.type === "dragdrop") {
+    if (isRevealed()) {
+      renderRevealed(q, area);
+    } else if (q.type === "dragdrop") {
       renderDragDrop(q, area);
     } else {
       renderOptions(q, area);
     }
+    renderFeedback();
+  }
+
+  // ----- practice mode: Review Answer -----
+  function isRevealed() {
+    return state.mode === "practice" && state.revealed[state.current];
+  }
+
+  // A complete answer: one option, the required number of options, or every
+  // drag-and-drop target filled. Only then can it be checked.
+  function isComplete(q, a) {
+    if (!Array.isArray(a)) return false;
+    if (q.type === "dragdrop") return a.every((v) => v !== null && v !== undefined);
+    return a.length === q.answer.length;
+  }
+
+  function updateCheckButton() {
+    if (state.mode !== "practice") return;
+    const q = currentQuestion();
+    const btn = $("check-btn");
+    const revealed = state.revealed[state.current];
+    btn.classList.toggle("hidden", revealed);
+    btn.disabled = !isComplete(q, state.answers[state.current]);
+    btn.title = btn.disabled
+      ? (q.type === "multi" ? `Select ${q.answer.length} answers first` :
+         q.type === "dragdrop" ? "Fill every target first" : "Select an answer first")
+      : "Check your answer and see the explanation (locks this answer)";
+  }
+
+  function checkAnswer() {
+    if (state.mode !== "practice" || state.revealed[state.current]) return;
+    const q = currentQuestion();
+    if (!isComplete(q, state.answers[state.current])) return;
+    state.revealed[state.current] = true;
+    state.ddSelected = null;
+    renderAnswerArea();
+    renderPalette();
+    const fb = $("answer-feedback");
+    if (fb.scrollIntoView) fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  // Locked view of an answered question: correct options green, wrong picks red.
+  function renderRevealed(q, area) {
+    const picked = state.answers[state.current] || [];
+    if (q.type === "dragdrop") {
+      area.appendChild(Review.buildDDReview(q, picked));
+      return;
+    }
+    q.options.forEach((opt, i) => {
+      const isCorrect = q.answer.includes(i);
+      const isPicked = picked.includes(i);
+      const div = document.createElement("div");
+      div.className = "option locked" +
+        (isCorrect ? " is-correct" : isPicked ? " is-wrong-pick" : "") +
+        (isPicked ? " selected" : "");
+      const letter = document.createElement("span");
+      letter.className = "option-letter";
+      letter.textContent = String.fromCharCode(65 + i);
+      const text = document.createElement("span");
+      text.className = "option-text";
+      text.textContent = opt;
+      div.append(letter, text);
+      if (isCorrect || isPicked) {
+        const tag = document.createElement("span");
+        tag.className = "review-tag " + (isCorrect ? "t-correct" : "t-yours");
+        tag.textContent = isCorrect
+          ? (isPicked ? "✓ Correct answer (your choice)" : "✓ Correct answer")
+          : "✗ Your answer";
+        div.appendChild(tag);
+      }
+      area.appendChild(div);
+    });
+  }
+
+  function renderFeedback() {
+    const fb = $("answer-feedback");
+    fb.innerHTML = "";
+    const show = isRevealed();
+    fb.classList.toggle("hidden", !show);
+    updateCheckButton();
+    if (!show) return;
+
+    const q = currentQuestion();
+    const ok = Scoring.isCorrect(q, state.answers[state.current]);
+    fb.className = "answer-feedback " + (ok ? "fb-correct" : "fb-incorrect");
+
+    const head = document.createElement("div");
+    head.className = "fb-result";
+    head.textContent = ok ? "✓ Correct" : "✗ Incorrect";
+    fb.appendChild(head);
+
+    if (!ok && q.type !== "dragdrop") {
+      const right = document.createElement("div");
+      right.className = "fb-right-answer";
+      const letters = q.answer.map((i) => String.fromCharCode(65 + i)).join(", ");
+      right.textContent = `Correct answer${q.answer.length > 1 ? "s" : ""}: ${letters}`;
+      fb.appendChild(right);
+    }
+
+    const expl = document.createElement("div");
+    expl.className = "explanation";
+    const label = document.createElement("strong");
+    label.textContent = "Explanation: ";
+    expl.appendChild(label);
+    Highlight.render(expl, q.explanation);
+    fb.appendChild(expl);
   }
 
   // ----- single / multi choice -----
@@ -181,6 +292,7 @@ const Exam = (() => {
   }
 
   function toggleOption(q, i) {
+    if (isRevealed()) return;
     let sel = state.answers[state.current] || [];
     if (q.type === "single") {
       sel = [i];
@@ -294,6 +406,7 @@ const Exam = (() => {
   }
 
   function placeItem(itemIdx, targetIdx) {
+    if (isRevealed()) return;
     const slots = state.answers[state.current];
     // If the item is already in another slot, vacate it first.
     const from = slots.indexOf(itemIdx);
@@ -305,6 +418,7 @@ const Exam = (() => {
   }
 
   function removeItem(itemIdx) {
+    if (isRevealed()) return;
     const slots = state.answers[state.current];
     const at = slots.indexOf(itemIdx);
     if (at !== -1) slots[at] = null;
@@ -322,7 +436,11 @@ const Exam = (() => {
       cell.type = "button";
       cell.className = "palette-cell";
       cell.textContent = i + 1;
-      if (Scoring.isAnswered(q, state.answers[i])) cell.classList.add("answered");
+      if (state.revealed[i]) {
+        cell.classList.add(Scoring.isCorrect(q, state.answers[i]) ? "reviewed-correct" : "reviewed-wrong");
+      } else if (Scoring.isAnswered(q, state.answers[i])) {
+        cell.classList.add("answered");
+      }
       if (state.flags[i]) cell.classList.add("flagged");
       if (i === state.current) cell.classList.add("current");
       cell.addEventListener("click", () => goTo(i));
@@ -426,6 +544,7 @@ const Exam = (() => {
     $("next-btn").addEventListener("click", next);
     $("prev-btn").addEventListener("click", prev);
     $("flag-btn").addEventListener("click", toggleFlag);
+    $("check-btn").addEventListener("click", checkAnswer);
     $("submit-exam-btn").addEventListener("click", submitFromPalette);
     $("end-exam-btn").addEventListener("click", endEarly);
   }

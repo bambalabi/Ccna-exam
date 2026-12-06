@@ -132,7 +132,7 @@ const Review = (() => {
     const expl = document.createElement("div");
     expl.className = "explanation";
     expl.innerHTML = `<strong>Explanation:</strong> `;
-    expl.appendChild(document.createTextNode(q.explanation));
+    Highlight.render(expl, q.explanation);
     card.appendChild(expl);
 
     return card;
@@ -208,5 +208,5 @@ const Review = (() => {
     setFilter(filter);
   }
 
-  return { setData, renderResults, openReview, bindControls };
+  return { setData, renderResults, openReview, bindControls, buildDDReview };
 })();

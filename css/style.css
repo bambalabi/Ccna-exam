@@ -103,6 +103,9 @@ html, body {
 .btn-block { display: block; width: 100%; margin-top: 12px; }
 .btn-flag { background: transparent; border-color: var(--border); color: var(--muted); padding: 5px 12px; }
 .btn-flag.flagged { background: #fef7e0; color: #b06000; border-color: var(--amber); }
+.btn-check { background: var(--green); color: #fff; }
+.btn-check:hover { background: #17733a; }
+.btn-check:disabled { background: #a8cdb4; cursor: not-allowed; }
 
 /* ---------- Setup ---------- */
 .setup-card { max-width: 720px; margin: 0 auto; }
@@ -245,6 +248,31 @@ html, body {
 .option.selected .option-letter { background: var(--accent); border-color: var(--accent); color: #fff; }
 .option-text { flex: 1; }
 
+/* practice mode: answer checked with Review Answer (locked) */
+.option.locked { cursor: default; }
+.option.locked:hover { border-color: var(--border); }
+.option.locked.is-correct { border-color: var(--green); background: var(--green-bg); }
+.option.locked.is-wrong-pick { border-color: var(--red); background: var(--red-bg); }
+.option.locked.is-correct .option-letter { border-color: var(--green); color: var(--green); }
+.option.locked.is-wrong-pick .option-letter { border-color: var(--red); color: var(--red); }
+.option.locked.selected.is-correct .option-letter { background: var(--green); color: #fff; }
+.option.locked.selected.is-wrong-pick .option-letter { background: var(--red); color: #fff; }
+
+.answer-feedback {
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px 14px;
+  margin-bottom: 18px;
+}
+.answer-feedback.fb-correct { border-color: var(--green); background: #f3faf5; }
+.answer-feedback.fb-incorrect { border-color: var(--red); background: #fef6f5; }
+.fb-result { font-size: 1.15rem; font-weight: 800; }
+.fb-correct .fb-result { color: var(--green); }
+.fb-incorrect .fb-result { color: var(--red); }
+.fb-right-answer { font-weight: 600; margin-top: 2px; }
+.answer-feedback .explanation { margin-top: 10px; background: #fff; }
+
 /* drag & drop */
 .dd-hint { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
 .dd-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -293,12 +321,16 @@ html, body {
   border-radius: 5px;
   cursor: pointer;
 }
-.palette-cell.answered { background: #e6f4ea; border-color: var(--green); color: var(--green); }
+.palette-cell.answered { background: #e8f2fb; border-color: var(--accent); color: var(--accent-dark); }
+.palette-cell.reviewed-correct { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.palette-cell.reviewed-wrong { background: var(--red-bg); border-color: var(--red); color: var(--red); }
 .palette-cell.flagged { background: #fef7e0; border-color: var(--amber); color: #b06000; }
 .palette-cell.current { outline: 2px solid var(--accent); }
 .palette-legend { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; font-size: 0.78rem; color: var(--muted); }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
-.dot-answered { background: var(--green); }
+.dot-answered { background: var(--accent); }
+.dot-correct { background: var(--green); }
+.dot-wrong { background: var(--red); }
 .dot-flagged { background: var(--amber); }
 .dot-blank { background: #cbd5e0; }
 
@@ -418,6 +450,27 @@ html, body {
   font-size: 0.95rem;
 }
 .explanation strong { color: var(--navy); }
+
+/* highlighted IOS commands and abbreviations inside explanations */
+.hl-cmd {
+  font-family: "Consolas", "Menlo", "Courier New", monospace;
+  font-size: 0.9em;
+  color: #9be9a8;
+  background: #0d1b26;
+  border-radius: 4px;
+  padding: 1px 6px;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hl-abbr {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: #6d28d9;
+  text-decoration: underline dotted #a78bfa;
+  text-underline-offset: 2px;
+  cursor: help;
+}
 
 /* ---------- History ---------- */
 .history-card h2 { margin-top: 0; color: var(--navy); }

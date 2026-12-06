@@ -725,7 +725,7 @@
       "A wireless LAN controller bridging the two VLANs"
     ],
     answer: [0],
-    explanation: "A Layer 3 switch can route between VLANs internally using SVIs (interface vlan 10, interface vlan 20), eliminating the need for an external router. A Layer 2 switch only forwards frames within VLANs; trunking carries multiple VLANs but performs no routing between them. Merging the VLANs removes the segmentation rather than routing between the existing VLANs, and a WLC is not an inter-VLAN routing device for wired closets."
+    explanation: "A Layer 3 switch can route between VLANs internally using SVIs (`interface vlan 10`, `interface vlan 20`), eliminating the need for an external router. A Layer 2 switch only forwards frames within VLANs; trunking carries multiple VLANs but performs no routing between them. Merging the VLANs removes the segmentation rather than routing between the existing VLANs, and a WLC is not an inter-VLAN routing device for wired closets."
   },
   {
     id: "nf-050",

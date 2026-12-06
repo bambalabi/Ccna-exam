@@ -12,7 +12,7 @@
       "VLAN 20 has not been created in the VLAN database"
     ],
     answer: [0],
-    explanation: "The show vlan brief output lists Gi0/5 under VLAN 1 (default), so the port was never assigned to VLAN 20 with the switchport access vlan 20 command. VLAN 20 clearly exists and shows a status of active, so the second and fourth options are wrong. A trunk port would not appear in the port list of show vlan brief at all, which rules out the trunk explanation."
+    explanation: "The `show vlan brief` output lists Gi0/5 under VLAN 1 (default), so the port was never assigned to VLAN 20 with the `switchport access vlan 20` command. VLAN 20 clearly exists and shows a status of active, so the second and fourth options are wrong. A trunk port would not appear in the port list of `show vlan brief` at all, which rules out the trunk explanation."
   },
   {
     id: "na-002",
@@ -41,7 +41,7 @@
       "Untagged frames on a trunk are always assigned to VLAN 1"
     ],
     answer: [0, 2],
-    explanation: "VLAN 1 is the factory default VLAN; every port is a member of it out of the box, and IOS does not allow VLAN 1 to be deleted or renamed. There is no vlan default command in IOS. Untagged frames on a trunk are placed into the native VLAN, which defaults to VLAN 1 but can be changed per trunk, so the last statement is not always true."
+    explanation: "VLAN 1 is the factory default VLAN; every port is a member of it out of the box, and IOS does not allow VLAN 1 to be deleted or renamed. There is no `vlan default` command in IOS. Untagged frames on a trunk are placed into the native VLAN, which defaults to VLAN 1 but can be changed per trunk, so the last statement is not always true."
   },
   {
     id: "na-004",
@@ -149,7 +149,7 @@
       "The phone's voice traffic is carried untagged in VLAN 150"
     ],
     answer: [0, 2],
-    explanation: "A port with a data VLAN and a voice VLAN is a special case sometimes called a multi-VLAN access port: it carries the PC's traffic untagged in the access VLAN and the phone's traffic 802.1Q-tagged in the voice VLAN, yet it remains an access port. It does not appear in show interfaces trunk output and must not be configured as a trunk. The voice traffic is tagged, not untagged, which is how the switch distinguishes it from PC traffic."
+    explanation: "A port with a data VLAN and a voice VLAN is a special case sometimes called a multi-VLAN access port: it carries the PC's traffic untagged in the access VLAN and the phone's traffic 802.1Q-tagged in the voice VLAN, yet it remains an access port. It does not appear in `show interfaces trunk` output and must not be configured as a trunk. The voice traffic is tagged, not untagged, which is how the switch distinguishes it from PC traffic."
   },
   {
     id: "na-011",
@@ -178,7 +178,7 @@
       "show running-config interface gi0/3"
     ],
     answer: [0],
-    explanation: "show interfaces switchport reports both the administrative mode (what is configured, such as dynamic auto or trunk) and the operational mode (what the port is actually doing). show vlan brief lists only access port VLAN membership and omits trunks entirely. show interfaces status shows the VLAN column but not the administrative versus operational distinction, and show running-config shows configured commands but cannot reveal the negotiated operational result of DTP."
+    explanation: "`show interfaces switchport` reports both the administrative mode (what is configured, such as dynamic auto or trunk) and the operational mode (what the port is actually doing). `show vlan brief` lists only access port VLAN membership and omits trunks entirely. `show interfaces status` shows the VLAN column but not the administrative versus operational distinction, and `show running-config` shows configured commands but cannot reveal the negotiated operational result of DTP."
   },
   {
     id: "na-013",
@@ -208,7 +208,7 @@
       "The ports become trunks carrying all remaining VLANs"
     ],
     answer: [0],
-    explanation: "When a VLAN is deleted, ports assigned to it keep their configuration pointing at the now-missing VLAN and become inactive; they show up in show vlan brief under no VLAN and pass no traffic until the VLAN is re-created or the ports are reassigned. IOS does not helpfully move them to VLAN 1, shut them down administratively, or convert them to trunks, which is why deleting an in-use VLAN is a common cause of sudden user outages."
+    explanation: "When a VLAN is deleted, ports assigned to it keep their configuration pointing at the now-missing VLAN and become inactive; they show up in `show vlan brief` under no VLAN and pass no traffic until the VLAN is re-created or the ports are reassigned. IOS does not helpfully move them to VLAN 1, shut them down administratively, or convert them to trunks, which is why deleting an in-use VLAN is a common cause of sudden user outages."
   },
   {
     id: "na-015",
@@ -240,7 +240,7 @@
       "The encapsulation dot1Q command is only valid on the physical interface"
     ],
     answer: [0],
-    explanation: "Gi0/0.20 is configured with encapsulation dot1Q 30, so the router tags and accepts VLAN 30 frames on that subinterface while VLAN 20 traffic arriving from the switch is dropped. The physical interface intentionally has no IP address in a router-on-a-stick design. Although matching subinterface numbers to VLAN IDs is a best practice for readability, it is not required, and encapsulation dot1Q belongs on subinterfaces, not the physical port."
+    explanation: "Gi0/0.20 is configured with `encapsulation dot1Q 30`, so the router tags and accepts VLAN 30 frames on that subinterface while VLAN 20 traffic arriving from the switch is dropped. The physical interface intentionally has no IP address in a router-on-a-stick design. Although matching subinterface numbers to VLAN IDs is a best practice for readability, it is not required, and `encapsulation dot1Q` belongs on subinterfaces, not the physical port."
   },
   {
     id: "na-017",
@@ -269,7 +269,7 @@
       "The SVI must be configured with the no switchport command"
     ],
     answer: [0, 1],
-    explanation: "An SVI comes up only when its VLAN exists and there is at least one active Layer 2 port participating in that VLAN, either an access port that is up or a trunk forwarding the VLAN. ip routing is needed to route between SVIs but not for a single management SVI to be up/up. Routing protocols are unrelated to SVI line state, and no switchport applies to routed physical ports, not SVIs."
+    explanation: "An SVI comes up only when its VLAN exists and there is at least one active Layer 2 port participating in that VLAN, either an access port that is up or a trunk forwarding the VLAN. `ip routing` is needed to route between SVIs but not for a single management SVI to be up/up. Routing protocols are unrelated to SVI line state, and `no switchport` applies to routed physical ports, not SVIs."
   },
   {
     id: "na-019",
@@ -284,7 +284,7 @@
       "A transparent VTP domain so the SVIs can exchange routes"
     ],
     answer: [0],
-    explanation: "The show running-config | include ip routing output returns nothing, proving IP routing is disabled, so the switch cannot route between its own SVIs even though both are up. Directly connected SVI subnets do not need a default route to reach each other. SVIs never use encapsulation dot1Q because tagging happens on trunk ports, and VTP manages VLAN definitions, not routing."
+    explanation: "The `show running-config` | include `ip routing` output returns nothing, proving IP routing is disabled, so the switch cannot route between its own SVIs even though both are up. Directly connected SVI subnets do not need a default route to reach each other. SVIs never use `encapsulation dot1Q` because tagging happens on trunk ports, and VTP manages VLAN definitions, not routing."
   },
   {
     id: "na-020",
@@ -318,7 +318,7 @@
       "Link that carries multiple tagged VLANs between the switch and the router"
     ],
     answer: [0, 1, 2, 3],
-    explanation: "Subinterfaces such as Gi0/0.10 terminate individual VLAN tags on a router-on-a-stick. An SVI (interface Vlan 10) is the switch's virtual gateway interface for a VLAN. A routed port is a physical switch interface taken out of Layer 2 switching with no switchport and given an IP address, typically for point-to-point Layer 3 links, while the 802.1Q trunk transports all the tagged VLANs between devices."
+    explanation: "Subinterfaces such as Gi0/0.10 terminate individual VLAN tags on a router-on-a-stick. An SVI (`interface Vlan 10`) is the switch's virtual gateway interface for a VLAN. A routed port is a physical switch interface taken out of Layer 2 switching with `no switchport` and given an IP address, typically for point-to-point Layer 3 links, while the 802.1Q trunk transports all the tagged VLANs between devices."
   },
   {
     id: "na-022",
@@ -333,7 +333,7 @@
       "Add ip routing on the router"
     ],
     answer: [0],
-    explanation: "Because VLAN 99 is the native VLAN, the switch sends its frames untagged, but the subinterface expects a VLAN 99 tag; adding the native keyword tells the router to process untagged frames on that subinterface. Placing the IP on the physical interface also works for native VLAN traffic, but the option as written contradicts itself by keeping the encapsulation command. Routers do not use switchport commands, and ip routing is enabled by default on routers."
+    explanation: "Because VLAN 99 is the native VLAN, the switch sends its frames untagged, but the subinterface expects a VLAN 99 tag; adding the `native` keyword tells the router to process untagged frames on that subinterface. Placing the IP on the physical interface also works for native VLAN traffic, but the option as written contradicts itself by keeping the `encapsulation` command. Routers do not use `switchport` commands, and `ip routing` is enabled by default on routers."
   },
   {
     id: "na-023",
@@ -347,7 +347,7 @@
       "It encapsulates the frame in an ISL header"
     ],
     answer: [0],
-    explanation: "By definition, the native VLAN on an 802.1Q trunk is transmitted untagged, which preserves compatibility with devices that do not understand tags. VLAN ID 0 in a tag is a priority tag and means the frame carries CoS but no VLAN assignment, which is different behavior. The switch does not add a native VLAN tag by default (unless vlan dot1q tag native is enabled), and ISL is a deprecated Cisco-proprietary encapsulation unrelated to 802.1Q operation."
+    explanation: "By definition, the native VLAN on an 802.1Q trunk is transmitted untagged, which preserves compatibility with devices that do not understand tags. VLAN ID 0 in a tag is a priority tag and means the frame carries CoS but no VLAN assignment, which is different behavior. The switch does not add a native VLAN tag by default (unless `vlan dot1q tag native` is enabled), and ISL is a deprecated Cisco-proprietary encapsulation unrelated to 802.1Q operation."
   },
   {
     id: "na-024",
@@ -363,7 +363,7 @@
       "Gi0/1 negotiated trunking through dynamic desirable"
     ],
     answer: [0, 1],
-    explanation: "VLAN 30 appears in the allowed list but is absent from the allowed-and-active line, which means it is not defined (active) in the VLAN database. The Mode column shows on, indicating switchport mode trunk was configured statically; a DTP-negotiated trunk would show desirable or auto in that column. VLAN 99 is the native VLAN, so its frames cross untagged, and there is no evidence of VTP pruning since 30 never reached the active list in the first place."
+    explanation: "VLAN 30 appears in the allowed list but is absent from the allowed-and-active line, which means it is not defined (active) in the VLAN database. The Mode column shows on, indicating `switchport mode trunk` was configured statically; a DTP-negotiated trunk would show desirable or auto in that column. VLAN 99 is the native VLAN, so its frames cross untagged, and there is no evidence of VTP pruning since 30 never reached the active list in the first place."
   },
   {
     id: "na-025",
@@ -377,7 +377,7 @@
       "switchport trunk vlan append 30"
     ],
     answer: [0],
-    explanation: "The add keyword appends VLAN 30 to the existing allowed list without touching VLANs 10 and 20. Issuing switchport trunk allowed vlan 30 replaces the entire list with only VLAN 30, instantly cutting off VLANs 10 and 20 across the trunk, a classic outage-causing mistake. The all keyword would permit every VLAN, violating the restriction requirement, and append is not a valid IOS keyword."
+    explanation: "The `add` keyword appends VLAN 30 to the existing allowed list without touching VLANs 10 and 20. Issuing `switchport trunk allowed vlan 30` replaces the entire list with only VLAN 30, instantly cutting off VLANs 10 and 20 across the trunk, a classic outage-causing mistake. The `all` keyword would permit every VLAN, violating the restriction requirement, and append is not a valid IOS keyword."
   },
   {
     id: "na-026",
@@ -442,7 +442,7 @@
       "Selects the tagging protocol on switches that also support ISL"
     ],
     answer: [0, 1, 2, 3],
-    explanation: "The remove keyword subtracts one VLAN from the allowed list without replacing it. switchport trunk native vlan sets the untagged VLAN for the trunk. switchport nonegotiate disables DTP transmission and requires a statically set mode, and the encapsulation command chooses dot1q over the legacy ISL on platforms that support both."
+    explanation: "The `remove` keyword subtracts one VLAN from the allowed list without replacing it. `switchport trunk native vlan` sets the untagged VLAN for the trunk. `switchport nonegotiate` disables DTP transmission and requires a statically set mode, and the `encapsulation` command chooses dot1q over the legacy ISL on platforms that support both."
   },
   {
     id: "na-030",
@@ -456,7 +456,7 @@
       "The switch ignores the none keyword and allows VLAN 1 implicitly"
     ],
     answer: [0],
-    explanation: "Trunk status (trunking) reflects encapsulation and DTP/static mode agreement at Layer 2, independent of which VLANs are permitted; with an empty allowed list, the trunk is operationally up but forwards nothing. DTP frames are control traffic and do not represent user VLAN forwarding. Even the native VLAN is blocked when it is not in the allowed list, and IOS honors the none keyword rather than implicitly allowing VLAN 1."
+    explanation: "Trunk status (trunking) reflects encapsulation and DTP/static mode agreement at Layer 2, independent of which VLANs are permitted; with an empty allowed list, the trunk is operationally up but forwards nothing. DTP frames are control traffic and do not represent user VLAN forwarding. Even the native VLAN is blocked when it is not in the allowed list, and IOS honors the `none` keyword rather than implicitly allowing VLAN 1."
   }
 );
 
@@ -473,7 +473,7 @@
       "The link suspends until both modes match exactly"
     ],
     answer: [0],
-    explanation: "Dynamic desirable actively sends DTP requests to form a trunk, and dynamic auto passively accepts, so the link becomes an operational trunk. A static trunk command is not required when DTP negotiation succeeds. Adding switchport nonegotiate to a dynamic mode is rejected by IOS because nonegotiate requires a statically configured mode, and DTP mode mismatches do not suspend a link."
+    explanation: "Dynamic desirable actively sends DTP requests to form a trunk, and dynamic auto passively accepts, so the link becomes an operational trunk. A static trunk command is not required when DTP negotiation succeeds. Adding `switchport nonegotiate` to a dynamic mode is rejected by IOS because nonegotiate requires a statically configured mode, and DTP mode mismatches do not suspend a link."
   },
   {
     id: "na-032",
@@ -488,7 +488,7 @@
       "SW1's trunk mode is incompatible with 802.1Q and requires ISL"
     ],
     answer: [0],
-    explanation: "switchport nonegotiate on SW1 suppresses DTP entirely; SW2's dynamic auto port only trunks when it hears DTP requests, so it falls back to access mode, creating a one-sided trunk where tagged frames from SW1 are not understood. The fix is to statically configure switchport mode trunk on SW2 (nonegotiate on SW2 is optional hardening, not a requirement). Encapsulation is not shown to be mismatched, and 802.1Q is fully compatible with static trunk mode."
+    explanation: "`switchport nonegotiate` on SW1 suppresses DTP entirely; SW2's dynamic auto port only trunks when it hears DTP requests, so it falls back to access mode, creating a one-sided trunk where tagged frames from SW1 are not understood. The fix is to statically configure `switchport mode trunk` on SW2 (nonegotiate on SW2 is optional hardening, not a requirement). Encapsulation is not shown to be mismatched, and 802.1Q is fully compatible with static trunk mode."
   },
   {
     id: "na-033",
@@ -531,7 +531,7 @@
       "switchport mode dynamic desirable on the user port"
     ],
     answer: [0],
-    explanation: "Hard-coding access mode prevents the port from ever trunking, and switchport nonegotiate additionally stops the port from transmitting DTP frames, removing the protocol from the wire entirely. Nonegotiate cannot be combined with dynamic modes; IOS rejects that combination. Emptying the allowed VLAN list affects trunks, not the negotiation itself, and dynamic desirable is the opposite of the goal because it actively solicits trunking."
+    explanation: "Hard-coding access mode prevents the port from ever trunking, and `switchport nonegotiate` additionally stops the port from transmitting DTP frames, removing the protocol from the wire entirely. Nonegotiate cannot be combined with dynamic modes; IOS rejects that combination. Emptying the allowed VLAN list affects trunks, not the negotiation itself, and dynamic desirable is the opposite of the goal because it actively solicits trunking."
   },
   {
     id: "na-036",
@@ -546,7 +546,7 @@
       "Gi0/1 will revert to access mode if DTP is disabled on the neighbor and the neighbor is a static trunk"
     ],
     answer: [0],
-    explanation: "The Mode column shows the administrative mode: desirable means Gi0/1 is set to dynamic desirable and reached trunking state through DTP negotiation, while on means Gi0/2 has switchport mode trunk configured. The third option reverses the meaning of the keywords. The fourth option is a trap: a desirable port facing a static trunk with nonegotiate would indeed fail to trunk, but the option misstates this as a certainty about reversion and is not a conclusion supported by this output."
+    explanation: "The Mode column shows the administrative mode: desirable means Gi0/1 is set to dynamic desirable and reached trunking state through DTP negotiation, while on means Gi0/2 has `switchport mode trunk` configured. The third option reverses the meaning of the keywords. The fourth option is a trap: a desirable port facing a static trunk with nonegotiate would indeed fail to trunk, but the option misstates this as a certainty about reversion and is not a conclusion supported by this output."
   },
   {
     id: "na-037",
@@ -575,7 +575,7 @@
       "vtp mode transparent"
     ],
     answer: [0, 1],
-    explanation: "Since the neighbor cannot speak DTP, the Cisco port must be statically set to trunk mode, and switchport nonegotiate stops the now-useless DTP frames from being sent to a device that may mishandle them. Both dynamic modes depend on a DTP-capable neighbor: desirable would send DTP forever without an answer and auto would simply fall back to access. VTP mode is unrelated to whether this individual link trunks."
+    explanation: "Since the neighbor cannot speak DTP, the Cisco port must be statically set to trunk mode, and `switchport nonegotiate` stops the now-useless DTP frames from being sent to a device that may mishandle them. Both dynamic modes depend on a DTP-capable neighbor: desirable would send DTP forever without an answer and auto would simply fall back to access. VTP mode is unrelated to whether this individual link trunks."
   },
   {
     id: "na-039",
@@ -590,7 +590,7 @@
       "DTP renegotiated the trunk into access mode"
     ],
     answer: [0],
-    explanation: "The running config shows switchport trunk allowed vlan 10,20, the signature of typing the command without the add keyword, which overwrites the previous list and silently drops VLAN 30 from the trunk. If VLAN 30 had been deleted from the database it could still appear in the allowed list, just not in the active line. A native VLAN change would not remove a tagged VLAN from the allowed list, and the interface clearly still shows trunk mode."
+    explanation: "The running config shows `switchport trunk allowed vlan 10,20`, the signature of typing the command without the `add` keyword, which overwrites the previous list and silently drops VLAN 30 from the trunk. If VLAN 30 had been deleted from the database it could still appear in the allowed list, just not in the active line. A native VLAN change would not remove a tagged VLAN from the allowed list, and the interface clearly still shows trunk mode."
   },
   {
     id: "na-040",
@@ -654,7 +654,7 @@
       "The interface is carrying the voice VLAN 99"
     ],
     answer: [0, 1],
-    explanation: "Negotiation of Trunking: Off indicates switchport nonegotiate is configured, so no DTP frames leave the port; combined with static trunk mode, the trunk exists without negotiation, making the third option false. VLAN 99 is the native VLAN and therefore crosses untagged, while VLAN 10 is a tagged VLAN in the enabled list. The Voice VLAN field reads none, so VLAN 99 is native, not voice."
+    explanation: "Negotiation of Trunking: Off indicates `switchport nonegotiate` is configured, so no DTP frames leave the port; combined with static trunk mode, the trunk exists without negotiation, making the third option false. VLAN 99 is the native VLAN and therefore crosses untagged, while VLAN 10 is a tagged VLAN in the enabled list. The Voice VLAN field reads none, so VLAN 99 is native, not voice."
   },
   {
     id: "na-044",
@@ -715,7 +715,7 @@
       "Gi0/1 and Gi0/2 are err-disabled"
     ],
     answer: [0],
-    explanation: "The (I) stand-alone flag with an LACP protocol and an SD port-channel indicates the LACP negotiation never completes; with SW2 set to passive, SW1 must be active, because passive-passive leaves both ends silently waiting. There is no evidence of PAgP anywhere in the output. The channel-group number is locally significant and does not need to match between switches, and err-disabled ports would show D, not I."
+    explanation: "The (I) stand-alone flag with an LACP protocol and an SD port-channel indicates the LACP negotiation never completes; with SW2 set to passive, SW1 must be active, because passive-passive leaves both ends silently waiting. There is no evidence of PAgP anywhere in the output. The `channel-group` number is locally significant and does not need to match between switches, and err-disabled ports would show D, not I."
   },
   {
     id: "na-048",
@@ -809,7 +809,7 @@
       "Create interface Port-channel1, assign the IP, and enable ip routing; the members join automatically"
     ],
     answer: [0],
-    explanation: "A Layer 3 EtherChannel requires the member ports to be routed ports (no switchport) before bundling, and the IP address goes on the logical port-channel interface, never the members. Addressing the physical members individually creates separate routed links, not a channel. A trunk is Layer 2 and cannot carry an IP on the port-channel without no switchport, and member interfaces never join a channel automatically; each needs the channel-group command."
+    explanation: "A Layer 3 EtherChannel requires the member ports to be routed ports (`no switchport`) before bundling, and the IP address goes on the logical port-channel interface, never the members. Addressing the physical members individually creates separate routed links, not a channel. A trunk is Layer 2 and cannot carry an IP on the port-channel without `no switchport`, and member interfaces never join a channel automatically; each needs the `channel-group` command."
   },
   {
     id: "na-054",
@@ -854,7 +854,7 @@
       "lacp max-bundle 1"
     ],
     answer: [0],
-    explanation: "With dst-mac balancing, every frame headed to the one server hashes to the same member link because the destination MAC never varies; hashing on source MAC (or source IP) uses the diverse client addresses to spread flows across members. dst-ip suffers the identical single-destination problem. Mode on changes negotiation, not hashing, and lacp max-bundle 1 would actually reduce the channel to a single active link."
+    explanation: "With `dst-mac` balancing, every frame headed to the one server hashes to the same member link because the destination MAC never varies; hashing on source MAC (or source IP) uses the diverse client addresses to spread flows across members. `dst-ip` suffers the identical single-destination problem. Mode on changes negotiation, not hashing, and `lacp max-bundle 1` would actually reduce the channel to a single active link."
   },
   {
     id: "na-057",
@@ -883,7 +883,7 @@
       "The channel-group numbers must be different on the two switches"
     ],
     answer: [0],
-    explanation: "Desirable is PAgP and active is LACP; the two protocols are incompatible, so each side ignores the other's negotiation frames and no bundle forms. Pre-creating the port-channel interface is permitted (the channel-group command would also auto-create it), so ordering is not the failure here. PAgP works fine on trunk ports, and channel-group numbers are locally significant, so matching or differing numbers across switches does not matter."
+    explanation: "Desirable is PAgP and active is LACP; the two protocols are incompatible, so each side ignores the other's negotiation frames and no bundle forms. Pre-creating the port-channel interface is permitted (the `channel-group` command would also auto-create it), so ordering is not the failure here. PAgP works fine on trunk ports, and `channel-group` numbers are locally significant, so matching or differing numbers across switches does not matter."
   },
   {
     id: "na-059",
@@ -1026,7 +1026,7 @@
       "The PortFast feature failed; remove spanning-tree portfast from the interface to recover it"
     ],
     answer: [0],
-    explanation: "BPDU guard err-disables an edge port the moment any BPDU arrives, which typically means a switch or bridging device was plugged into a port intended for end hosts. After removing the offending device, the administrator must bounce the port with shutdown and no shutdown, or rely on errdisable recovery if it is configured. Root guard behaves differently: it puts the port in a root-inconsistent state that self-recovers, and it never err-disables. Unidirectional link issues involve loop guard or UDLD, not the bpduguard reason code shown."
+    explanation: "BPDU guard err-disables an edge port the moment any BPDU arrives, which typically means a switch or bridging device was plugged into a port intended for end hosts. After removing the offending device, the administrator must bounce the port with `shutdown` and `no shutdown`, or rely on `errdisable recovery` if it is configured. Root guard behaves differently: it puts the port in a root-inconsistent state that self-recovers, and it never err-disables. Unidirectional link issues involve loop guard or UDLD, not the bpduguard reason code shown."
   },
   {
     id: "na-068",
@@ -1307,7 +1307,7 @@
       "SW1's Gi0/3 connects to SW2's Gi0/3"
     ],
     answer: [0],
-    explanation: "In show cdp neighbors output taken on SW1, the Local Intrfce column is SW1's own port and the Port ID column is the interface on the remote device, so SW1 Gi0/3 plugs into SW2 Gi0/2. Reversing the two columns is the classic misread and produces the second and third options. The interface numbers on the two ends have no reason to match, so assuming Gi0/3 connects to Gi0/3 is also wrong."
+    explanation: "In `show cdp neighbors` output taken on SW1, the Local Intrfce column is SW1's own port and the Port ID column is the interface on the remote device, so SW1 Gi0/3 plugs into SW2 Gi0/2. Reversing the two columns is the classic misread and produces the second and third options. The interface numbers on the two ends have no reason to match, so assuming Gi0/3 connects to Gi0/3 is also wrong."
   },
   {
     id: "na-087",
@@ -1322,7 +1322,7 @@
       "CDP supports advertising the native VLAN, while LLDP has no comparable capability"
     ],
     answer: [0, 1],
-    explanation: "LLDP is the vendor-neutral IEEE 802.1AB protocol, making it the choice in multivendor environments, whereas CDP only runs between Cisco devices. LLDP also offers finer interface control through the separate lldp transmit and lldp receive commands, while CDP on an interface is simply on or off with no cdp enable. The defaults are the reverse of the third option: CDP runs by default and LLDP requires lldp run. Both protocols operate directly at Layer 2 using multicast frames, not UDP, and LLDP TLVs can convey VLAN information as well."
+    explanation: "LLDP is the vendor-neutral IEEE 802.1AB protocol, making it the choice in multivendor environments, whereas CDP only runs between Cisco devices. LLDP also offers finer interface control through the separate `lldp transmit` and `lldp receive` commands, while CDP on an interface is simply on or off with `no cdp enable`. The defaults are the reverse of the third option: CDP runs by default and LLDP requires `lldp run`. Both protocols operate directly at Layer 2 using multicast frames, not UDP, and LLDP TLVs can convey VLAN information as well."
   },
   {
     id: "na-088",
@@ -1337,7 +1337,7 @@
       "Enter lldp transmit on each interface, which also activates the global LLDP process"
     ],
     answer: [0],
-    explanation: "Unlike CDP, LLDP is disabled by default on Cisco IOS switches and must be activated globally with lldp run before any neighbors can be learned. The per-interface commands are lldp transmit and lldp receive, which fine-tune direction once the global process exists, but they do not start LLDP by themselves, and lldp enable is not a valid IOS command. CDP and LLDP are completely independent protocols, so enabling CDP has no effect on LLDP operation."
+    explanation: "Unlike CDP, LLDP is disabled by default on Cisco IOS switches and must be activated globally with `lldp run` before any neighbors can be learned. The per-interface commands are `lldp transmit` and `lldp receive`, which fine-tune direction once the global process exists, but they do not start LLDP by themselves, and `lldp enable` is not a valid IOS command. CDP and LLDP are completely independent protocols, so enabling CDP has no effect on LLDP operation."
   },
   {
     id: "na-089",
@@ -1352,7 +1352,7 @@
       "The neighbor's outgoing port ID"
     ],
     answer: [1],
-    explanation: "The brief show cdp neighbors table includes the device ID, local interface, holdtime, capabilities, platform, and remote port ID, but it never lists Layer 3 addresses. The management IP address, along with the IOS version, native VLAN, and duplex setting, appears only in show cdp neighbors detail or show cdp entry output. This distinction matters operationally because finding a neighbor's address to SSH into requires the detail form of the command."
+    explanation: "The brief `show cdp neighbors` table includes the device ID, local interface, holdtime, capabilities, platform, and remote port ID, but it never lists Layer 3 addresses. The management IP address, along with the IOS version, native VLAN, and duplex setting, appears only in `show cdp neighbors detail` or `show cdp entry` output. This distinction matters operationally because finding a neighbor's address to SSH into requires the `detail` form of the command."
   },
   {
     id: "na-090",
@@ -1367,7 +1367,7 @@
       "Configure cdp holdtime 10 in global configuration mode"
     ],
     answer: [0],
-    explanation: "Disabling CDP and LLDP advertisements on just the lobby interface stops the switch from leaking its hostname, platform, IOS version, and addressing to untrusted devices while leaving discovery intact elsewhere. The global no cdp run and no lldp run commands would kill discovery on every port, breaking the requirement and disrupting IP phones that rely on CDP to learn the voice VLAN. The switchport nonegotiate command only suppresses DTP, which is unrelated to information disclosure, and shortening the CDP holdtime changes aging, not what is advertised."
+    explanation: "Disabling CDP and LLDP advertisements on just the lobby interface stops the switch from leaking its hostname, platform, IOS version, and addressing to untrusted devices while leaving discovery intact elsewhere. The global `no cdp run` and `no lldp run` commands would kill discovery on every port, breaking the requirement and disrupting IP phones that rely on CDP to learn the voice VLAN. The `switchport nonegotiate` command only suppresses DTP, which is unrelated to information disclosure, and shortening the CDP holdtime changes aging, not what is advertised."
   }
 );
 (window.QUESTION_BANK = window.QUESTION_BANK || []).push(
@@ -1530,7 +1530,7 @@
       "It defines the lease duration for access points in this subnet"
     ],
     answer: [0],
-    explanation: "DHCP option 43 (vendor-specific information) is one of the standard WLC discovery methods: the encoded hex string carries one or more controller management addresses, here 10.10.99.5, which the AP adds to its candidate list and probes with CAPWAP discovery requests. Telephony firmware servers are advertised with option 150, a frequent distractor. DNS servers come from the dns-server pool command, and lease timers from the lease command, so neither relates to option 43."
+    explanation: "DHCP option 43 (vendor-specific information) is one of the standard WLC discovery methods: the encoded hex string carries one or more controller management addresses, here 10.10.99.5, which the AP adds to its candidate list and probes with CAPWAP discovery requests. Telephony firmware servers are advertised with option 150, a frequent distractor. DNS servers come from the `dns-server` pool command, and lease timers from the `lease` command, so neither relates to option 43."
   },
   {
     id: "na-102",
@@ -1622,7 +1622,7 @@
       "The native VLAN mismatch on the trunk is dropping VLAN 30 traffic"
     ],
     answer: [0],
-    explanation: "VLAN 30 appears in the allowed list but disappears from the allowed and active line, which means the VLAN simply does not exist (or is shut down) in SW1's VLAN database; creating it with the vlan 30 command resolves the issue. If it had been removed from the allowed list, it would not appear on the first line at all. A spanning-tree block would still show the VLAN as active in the management domain, only omitting it from the forwarding-state line. Nothing in the output indicates a native VLAN mismatch, and a mismatch would affect untagged traffic, not a single tagged VLAN."
+    explanation: "VLAN 30 appears in the allowed list but disappears from the allowed and active line, which means the VLAN simply does not exist (or is shut down) in SW1's VLAN database; creating it with the `vlan 30` command resolves the issue. If it had been removed from the allowed list, it would not appear on the first line at all. A spanning-tree block would still show the VLAN as active in the management domain, only omitting it from the forwarding-state line. Nothing in the output indicates a native VLAN mismatch, and a mismatch would affect untagged traffic, not a single tagged VLAN."
   },
   {
     id: "na-108",
@@ -1651,7 +1651,7 @@
       "no spanning-tree portfast bpduguard default so the port can never be err-disabled again"
     ],
     answer: [0],
-    explanation: "Automatic recovery requires globally enabling the recovery cause with errdisable recovery cause bpduguard and setting the timer with errdisable recovery interval 300; the switch then re-enables the port after five minutes (and disables it again if BPDUs persist). Bouncing the port with shutdown and no shutdown works but is exactly the manual intervention the policy forbids. BPDU filter does not recover anything; it suppresses BPDU processing and can silently invite loops. Removing BPDU guard altogether eliminates the protection rather than meeting the recovery requirement."
+    explanation: "Automatic recovery requires globally enabling the recovery cause with `errdisable recovery cause bpduguard` and setting the timer with `errdisable recovery interval 300`; the switch then re-enables the port after five minutes (and disables it again if BPDUs persist). Bouncing the port with `shutdown` and `no shutdown` works but is exactly the manual intervention the policy forbids. BPDU filter does not recover anything; it suppresses BPDU processing and can silently invite loops. Removing BPDU guard altogether eliminates the protection rather than meeting the recovery requirement."
   },
   {
     id: "na-110",
@@ -1714,7 +1714,7 @@
       "Tagged with a voice VLAN ID that the phone obtains from the DHCP server"
     ],
     answer: [0],
-    explanation: "The dot1p keyword tells the phone, via CDP or LLDP-MED, to send voice frames with an 802.1Q tag whose VLAN ID is 0 but whose priority bits carry a CoS value; the frames therefore remain in the access VLAN's subnet while still receiving Layer 2 QoS treatment. VLAN 1 is not involved, and the option does not move voice into the default VLAN. Untagged operation describes the switchport voice vlan untagged variant, which would discard the CoS marking capability. Phones learn voice VLAN assignments from the switch through CDP or LLDP, not from DHCP."
+    explanation: "The `dot1p` keyword tells the phone, via CDP or LLDP-MED, to send voice frames with an 802.1Q tag whose VLAN ID is 0 but whose priority bits carry a CoS value; the frames therefore remain in the access VLAN's subnet while still receiving Layer 2 QoS treatment. VLAN 1 is not involved, and the option does not move voice into the default VLAN. Untagged operation describes the `switchport voice vlan untagged` variant, which would discard the CoS marking capability. Phones learn voice VLAN assignments from the switch through CDP or LLDP, not from DHCP."
   },
   {
     id: "na-114",
@@ -1758,7 +1758,7 @@
       "PVST+; the new switch refuses to interoperate until its mode is changed to rapid-pvst"
     ],
     answer: [0],
-    explanation: "Catalyst switches still default to spanning-tree mode pvst, the legacy 802.1D per-VLAN flavor, so an unconfigured switch joins the network speaking traditional STP. Rapid PVST+ is backward compatible: the existing switches detect the legacy BPDUs and operate their facing ports in 802.1D compatibility mode, which sacrifices rapid transitions on those links but keeps the topology loop free. Interoperation therefore works, just slowly, so the refusal option is wrong. MST is never enabled by default, and rapid-pvst must be set explicitly with spanning-tree mode rapid-pvst."
+    explanation: "Catalyst switches still default to `spanning-tree mode pvst`, the legacy 802.1D per-VLAN flavor, so an unconfigured switch joins the network speaking traditional STP. Rapid PVST+ is backward compatible: the existing switches detect the legacy BPDUs and operate their facing ports in 802.1D compatibility mode, which sacrifices rapid transitions on those links but keeps the topology loop free. Interoperation therefore works, just slowly, so the refusal option is wrong. MST is never enabled by default, and `rapid-pvst` must be set explicitly with `spanning-tree mode rapid-pvst`."
   },
   {
     id: "na-117",

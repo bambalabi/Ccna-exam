@@ -87,7 +87,7 @@
       "ip default-network 0.0.0.0"
     ],
     answer: [1],
-    explanation: "A static default route uses an all-zeros prefix and an all-zeros mask: ip route 0.0.0.0 0.0.0.0 followed by the next hop, which sets the gateway of last resort. The ip default-gateway command is only used by a device that has IP routing disabled, such as a Layer 2 switch. A mask of 255.255.255.255 would define a host route to the single address 0.0.0.0, not a default route."
+    explanation: "A static default route uses an all-zeros prefix and an all-zeros mask: `ip route 0.0.0.0 0.0.0.0` followed by the next hop, which sets the gateway of last resort. The `ip default-gateway` command is only used by a device that has IP routing disabled, such as a Layer 2 switch. A mask of 255.255.255.255 would define a host route to the single address 0.0.0.0, not a default route."
   },
   {
     id: "conn-007",
@@ -223,7 +223,7 @@
       "The hello timer of the routing protocol"
     ],
     answer: [0, 1, 2],
-    explanation: "A dynamic entry such as O 10.0.0.0/24 [110/20] via 10.1.1.1, GigabitEthernet0/0 shows the source code, prefix and mask, administrative distance and metric in brackets, route age, and the next hop and exit interface. Layer 2 details like the next hop MAC address live in the ARP table, not the routing table. Protocol timers are seen with commands such as show ip ospf interface, not in show ip route."
+    explanation: "A dynamic entry such as O 10.0.0.0/24 [110/20] via 10.1.1.1, GigabitEthernet0/0 shows the source code, prefix and mask, administrative distance and metric in brackets, route age, and the next hop and exit interface. Layer 2 details like the next hop MAC address live in the ARP table, not the routing table. Protocol timers are seen with commands such as `show ip ospf interface`, not in `show ip route`."
   }
 );
 (window.QUESTION_BANK = window.QUESTION_BANK || []).push(
@@ -406,7 +406,7 @@
       "A default route learned through DHCP on GigabitEthernet0/0"
     ],
     answer: [1],
-    explanation: "The O code shows the route was learned through OSPF, the asterisk marks it as a candidate default, and E2 identifies it as an external type 2 route, typically injected by another router using default-information originate. A locally configured static default would appear as S* with an administrative distance of 1, and a DHCP-learned default appears as S* with AD 254. An inter-area route would carry the O IA code rather than O E2."
+    explanation: "The O code shows the route was learned through OSPF, the asterisk marks it as a candidate default, and E2 identifies it as an external type 2 route, typically injected by another router using `default-information originate`. A locally configured static default would appear as S* with an administrative distance of 1, and a DHCP-learned default appears as S* with AD 254. An inter-area route would carry the O IA code rather than O E2."
   },
   {
     id: "conn-028",
@@ -528,7 +528,7 @@
       "192.168.100.1"
     ],
     answer: [0],
-    explanation: "An explicitly configured router-id command always takes precedence over any interface address, so OSPF uses 1.1.1.1. Only if no router-id is configured does the process fall back to the highest IP address on an up loopback interface (which would be 172.16.255.1, not 10.255.255.254, because 172 is numerically higher), and only without loopbacks would it use the highest active physical interface address."
+    explanation: "An explicitly configured `router-id` command always takes precedence over any interface address, so OSPF uses 1.1.1.1. Only if no `router-id` is configured does the process fall back to the highest IP address on an up loopback interface (which would be 172.16.255.1, not 10.255.255.254, because 172 is numerically higher), and only without loopbacks would it use the highest active physical interface address."
   },
   {
     id: "conn-036",
@@ -557,7 +557,7 @@
       "The interface cost is set to its minimum value"
     ],
     answer: [0],
-    explanation: "A priority of 0 removes the router from DR and BDR elections on that segment, so it remains a DROTHER permanently while still forming adjacencies and exchanging routes. It does not disable OSPF or stop hello packets, which is what passive-interface does. Priority is unrelated to interface cost, which is derived from bandwidth or set with ip ospf cost."
+    explanation: "A priority of 0 removes the router from DR and BDR elections on that segment, so it remains a DROTHER permanently while still forming adjacencies and exchanging routes. It does not disable OSPF or stop hello packets, which is what `passive-interface` does. Priority is unrelated to interface cost, which is derived from bandwidth or set with `ip ospf cost`."
   },
   {
     id: "conn-038",
@@ -600,7 +600,7 @@
       "The router ID 10.1.1.1 conflicts with the neighbor"
     ],
     answer: [0],
-    explanation: "The show ip protocols output lists GigabitEthernet0/1 under Passive Interface(s), which means OSPF never transmits hello packets on it and therefore can never discover a neighbor there. The network 10.10.0.0 0.0.255.255 statement is present, so interface enablement is not the issue shown. Administrative distance affects route preference, not adjacency formation, and nothing in the output indicates a duplicate router ID."
+    explanation: "The `show ip protocols` output lists GigabitEthernet0/1 under Passive Interface(s), which means OSPF never transmits hello packets on it and therefore can never discover a neighbor there. The `network 10.10.0.0 0.0.255.255` statement is present, so interface enablement is not the issue shown. Administrative distance affects route preference, not adjacency formation, and nothing in the output indicates a duplicate router ID."
   },
   {
     id: "conn-041",
@@ -614,7 +614,7 @@
       "That the edge router's router ID is the highest in the area"
     ],
     answer: [0],
-    explanation: "Without the always keyword, default-information originate advertises a default route only while the originating router itself has a default route in its routing table, so a missing or failed static default stops the advertisement. Adding always forces the advertisement unconditionally. The command is needed only on the edge router, process IDs never need to match, and the router ID has no bearing on default route origination."
+    explanation: "Without the `always` keyword, `default-information originate` advertises a default route only while the originating router itself has a default route in its routing table, so a missing or failed static default stops the advertisement. Adding always forces the advertisement unconditionally. The command is needed only on the edge router, process IDs never need to match, and the router ID has no bearing on default route origination."
   },
   {
     id: "conn-042",
@@ -769,7 +769,7 @@
       "network 10.0.0.0 0.255.255.255 area 0"
     ],
     answer: [0],
-    explanation: "The OSPF network statement uses a wildcard mask, which is the inverse of the subnet mask, so a /30 subnet requires 0.0.0.3 with the subnet address 10.64.17.0. Using the subnet mask format 255.255.255.252 is invalid syntax for this command. The form with 10.64.17.1 and 0.0.0.3 would actually still match because IOS applies the wildcard to the address, but the conventional precise statement uses the network address; more importantly, network 10.0.0.0 0.255.255.255 would enable OSPF on every 10.x interface, not just this one."
+    explanation: "The OSPF network statement uses a wildcard mask, which is the inverse of the subnet mask, so a /30 subnet requires 0.0.0.3 with the subnet address 10.64.17.0. Using the subnet mask format 255.255.255.252 is invalid syntax for this command. The form with 10.64.17.1 and 0.0.0.3 would actually still match because IOS applies the wildcard to the address, but the conventional precise statement uses the network address; more importantly, `network 10.0.0.0 0.255.255.255` would enable OSPF on every 10.x interface, not just this one."
   },
   {
     id: "conn-052",
@@ -783,7 +783,7 @@
       "interface Gi0/2 followed by ospf enable area 0"
     ],
     answer: [0],
-    explanation: "Modern IOS supports enabling OSPF per interface with the command ip ospf process-id area area-id entered in interface configuration mode, which avoids wildcard-mask network statements entirely. The router ospf command is a global command that enters the routing process and cannot be typed under an interface. The other two command forms do not exist in IOS syntax."
+    explanation: "Modern IOS supports enabling OSPF per interface with the command `ip ospf process-id area area-id` entered in interface configuration mode, which avoids wildcard-mask network statements entirely. The `router ospf` command is a global command that enters the routing process and cannot be typed under an interface. The other two command forms do not exist in IOS syntax."
   },
   {
     id: "conn-053",
@@ -797,7 +797,7 @@
       "The router ID must be an address that is reachable in the routing table"
     ],
     answer: [0, 1],
-    explanation: "The selection order is: explicitly configured router-id first, then the highest IP address on an up loopback, then the highest address on an up physical interface. Once the process has chosen a router ID it keeps it until the process is restarted or cleared, so adding a new higher loopback later has no immediate effect. The router ID is just a 32-bit identifier and does not need to be a reachable or even assigned IP address."
+    explanation: "The selection order is: explicitly configured `router-id` first, then the highest IP address on an up loopback, then the highest address on an up physical interface. Once the process has chosen a router ID it keeps it until the process is restarted or cleared, so adding a new higher loopback later has no immediate effect. The router ID is just a 32-bit identifier and does not need to be a reachable or even assigned IP address."
   },
   {
     id: "conn-054",
@@ -819,7 +819,7 @@
       "Stops hello packets on an interface while still advertising its subnet"
     ],
     answer: [2, 4, 0, 3, 1],
-    explanation: "The router-id command fixes the process identifier, while passive-interface suppresses hellos on a segment but keeps advertising its prefix. default-information originate injects a default route into OSPF when the router already has one, auto-cost reference-bandwidth adjusts the numerator of the cost formula so fast links are differentiated, and ip ospf priority 0 makes the interface ineligible for DR or BDR election."
+    explanation: "The `router-id` command fixes the process identifier, while `passive-interface` suppresses hellos on a segment but keeps advertising its prefix. `default-information originate` injects a default route into OSPF when the router already has one, `auto-cost reference-bandwidth` adjusts the numerator of the cost formula so fast links are differentiated, and `ip ospf priority 0` makes the interface ineligible for DR or BDR election."
   },
   {
     id: "conn-055",
@@ -877,7 +877,7 @@
       "Increase the reference bandwidth on R1 only"
     ],
     answer: [0],
-    explanation: "The ip ospf cost command directly sets the OSPF cost of an interface and influences only the OSPF SPF calculation on that router, making it the most surgical tool. Changing the interface bandwidth value also alters EIGRP metrics and QoS calculations, producing side effects. Administrative distance compares different routing sources rather than paths within OSPF, and changing the reference bandwidth on only one router creates inconsistent costs across the domain, which Cisco warns against."
+    explanation: "The `ip ospf cost` command directly sets the OSPF cost of an interface and influences only the OSPF SPF calculation on that router, making it the most surgical tool. Changing the interface bandwidth value also alters EIGRP metrics and QoS calculations, producing side effects. Administrative distance compares different routing sources rather than paths within OSPF, and changing the reference bandwidth on only one router creates inconsistent costs across the domain, which Cisco warns against."
   },
   {
     id: "conn-059",
@@ -923,7 +923,7 @@
       "ip default-gateway 10.0.12.1 on the edge router"
     ],
     answer: [0],
-    explanation: "The code O*E2 identifies a default route learned through OSPF as an external type 2 route, which is exactly how default-information originate on an ASBR injects a default into the domain. A locally configured static default would appear as S* with an administrative distance of 1, not 110. Redistribution on R9 would not create a route R9 learns via a neighbor, and ip default-gateway only applies to devices with IP routing disabled."
+    explanation: "The code O*E2 identifies a default route learned through OSPF as an external type 2 route, which is exactly how `default-information originate` on an ASBR injects a default into the domain. A locally configured static default would appear as S* with an administrative distance of 1, not 110. Redistribution on R9 would not create a route R9 learns via a neighbor, and `ip default-gateway` only applies to devices with IP routing disabled."
   },
   {
     id: "conn-062",
@@ -1058,7 +1058,7 @@
       "Floating static routes appear only in show ip route static"
     ],
     answer: [0],
-    explanation: "The static route was deliberately given an administrative distance of 150, which is worse than the EIGRP internal distance of 90, so as long as EIGRP supplies the prefix the floating static remains out of the table and serves purely as a standby path. That is correct behavior, not a fault. Distances from 1 to 255 are valid, nothing in the output indicates the next hop is down, and show ip route static would also show nothing because the route is not installed."
+    explanation: "The static route was deliberately given an administrative distance of 150, which is worse than the EIGRP internal distance of 90, so as long as EIGRP supplies the prefix the floating static remains out of the table and serves purely as a standby path. That is correct behavior, not a fault. Distances from 1 to 255 are valid, nothing in the output indicates the next hop is down, and `show ip route static` would also show nothing because the route is not installed."
   },
   {
     id: "conn-071",
@@ -1072,7 +1072,7 @@
       "ipv6 route 2001:db8:cafe:12::/64 2001:db8:cafe:2::2"
     ],
     answer: [0],
-    explanation: "IPv6 static routes use the ipv6 route command followed by the destination prefix and the next-hop address, and the next hop must be the neighbor's address on the shared link, 2001:db8:cafe:12::2. The ip route command is for IPv4 only and rejects IPv6 syntax. Using an address inside the destination network as the next hop is circular, and the last option reverses the destination and transit prefixes."
+    explanation: "IPv6 static routes use the `ipv6 route` command followed by the destination prefix and the next-hop address, and the next hop must be the neighbor's address on the shared link, 2001:db8:cafe:12::2. The `ip route` command is for IPv4 only and rejects IPv6 syntax. Using an address inside the destination network as the next hop is circular, and the last option reverses the destination and transit prefixes."
   },
   {
     id: "conn-072",
@@ -1086,7 +1086,7 @@
       "ipv6 default-gateway 2001:db8:1::1"
     ],
     answer: [0],
-    explanation: "The IPv6 default route is written ::/0, the all-zeros prefix with a zero-length mask, which matches every destination just as 0.0.0.0/0 does in IPv4. The dotted-decimal notation 0.0.0.0/0 is IPv4 syntax and is invalid in the ipv6 route command. A /128 prefix is a host route to one specific address, the opposite of a default, and ipv6 default-gateway is not a valid IOS routing command."
+    explanation: "The IPv6 default route is written ::/0, the all-zeros prefix with a zero-length mask, which matches every destination just as 0.0.0.0/0 does in IPv4. The dotted-decimal notation 0.0.0.0/0 is IPv4 syntax and is invalid in the `ipv6 route` command. A /128 prefix is a host route to one specific address, the opposite of a default, and `ipv6 default-gateway` is not a valid IOS routing command."
   },
   {
     id: "conn-073",
@@ -1100,7 +1100,7 @@
       "Nothing; the command is identical to using a global next hop"
     ],
     answer: [0],
-    explanation: "Link-local addresses are valid only on their own link and the same FE80::/10 addresses can exist on many interfaces, so the router cannot resolve which interface to use; the static route must therefore name the exit interface as well, for example ipv6 route 2001:db8:9::/64 GigabitEthernet0/0 FE80::2. Link-local addresses are never advertised or redistributed by routing protocols, and no host route can make them globally resolvable. Omitting the interface causes the command to be rejected."
+    explanation: "Link-local addresses are valid only on their own link and the same FE80::/10 addresses can exist on many interfaces, so the router cannot resolve which interface to use; the static route must therefore name the exit interface as well, for example `ipv6 route 2001:db8:9::/64 GigabitEthernet0/0 FE80::2`. Link-local addresses are never advertised or redistributed by routing protocols, and no host route can make them globally resolvable. Omitting the interface causes the command to be rejected."
   },
   {
     id: "conn-074",
@@ -1114,7 +1114,7 @@
       "It is automatically advertised to OSPF neighbors without further configuration"
     ],
     answer: [0, 1],
-    explanation: "A quad-zero static route matches every destination but, because its prefix length is 0, it is only used when no more specific route exists, and installing it sets the gateway of last resort. It does not override dynamic routes for specific prefixes, since longest prefix match is evaluated before administrative distance ever matters. OSPF advertises a default only when default-information originate is configured, so the route is not propagated automatically."
+    explanation: "A quad-zero static route matches every destination but, because its prefix length is 0, it is only used when no more specific route exists, and installing it sets the gateway of last resort. It does not override dynamic routes for specific prefixes, since longest prefix match is evaluated before administrative distance ever matters. OSPF advertises a default only when `default-information originate` is configured, so the route is not propagated automatically."
   },
   {
     id: "conn-075",
@@ -1195,7 +1195,7 @@
       "A floating static route"
     ],
     answer: [0],
-    explanation: "Because the command lists both the exit interface GigabitEthernet0/2 and the next-hop address 172.16.31.2, it is a fully specified static route; the router forwards out the named interface and resolves the layer 2 address from the given next hop without recursion. A directly attached static route names only the interface, and a recursive static route names only the next hop. No administrative distance is appended, so it is not a floating static route."
+    explanation: "Because the command lists both the exit `interface GigabitEthernet0/2` and the next-hop address 172.16.31.2, it is a fully specified static route; the router forwards out the named interface and resolves the layer 2 address from the given next hop without recursion. A directly attached static route names only the interface, and a recursive static route names only the next hop. No administrative distance is appended, so it is not a floating static route."
   },
   {
     id: "conn-080",
@@ -1290,7 +1290,7 @@
       "Any device that needs a gateway of last resort"
     ],
     answer: [0],
-    explanation: "ip default-gateway applies only when IP routing is disabled, which is the normal state of a Layer 2 switch; it tells the management plane where to send traffic destined off the local subnet. A router or a Layer 3 switch with ip routing enabled ignores this command and must use a default route such as ip route 0.0.0.0 0.0.0.0 instead. It is therefore not a universal way to set a gateway of last resort."
+    explanation: "`ip default-gateway` applies only when IP routing is disabled, which is the normal state of a Layer 2 switch; it tells the management plane where to send traffic destined off the local subnet. A router or a Layer 3 switch with `ip routing` enabled ignores this command and must use a default route such as `ip route 0.0.0.0 0.0.0.0` instead. It is therefore not a universal way to set a gateway of last resort."
   },
   {
     id: "conn-086",
@@ -1348,7 +1348,7 @@
       "R1's interface is in the down state"
     ],
     answer: [0],
-    explanation: "HSRP does not preempt by default: R2 became active first, likely while R1 was booting, and R1 with priority 150 cannot reclaim the role because the P flag is absent from its output, showing preempt is not configured. Adding standby 5 preempt on R1 fixes it. Higher priority, not lower, wins HSRP elections, both outputs show group 5 with the same virtual IP, and R1 is clearly up since it holds the standby role."
+    explanation: "HSRP does not preempt by default: R2 became active first, likely while R1 was booting, and R1 with priority 150 cannot reclaim the role because the P flag is absent from its output, showing preempt is not configured. Adding `standby 5 preempt` on R1 fixes it. Higher priority, not lower, wins HSRP elections, both outputs show group 5 with the same virtual IP, and R1 is clearly up since it holds the standby role."
   },
   {
     id: "conn-090",
@@ -1362,7 +1362,7 @@
       "The standby router answers ARP requests for the virtual IP address"
     ],
     answer: [0, 1],
-    explanation: "HSRP routers default to priority 100, the highest priority wins the active role, and the highest configured interface IP address breaks a tie. Preemption is disabled by default, so a router returning to service waits as standby even with a better priority, which is why the preempt option exists. Only the active router answers ARP for the virtual IP using the virtual MAC; the standby stays silent until it takes over."
+    explanation: "HSRP routers default to priority 100, the highest priority wins the active role, and the highest configured interface IP address breaks a tie. Preemption is disabled by default, so a router returning to service waits as standby even with a better priority, which is why the `preempt` option exists. Only the active router answers ARP for the virtual IP using the virtual MAC; the standby stays silent until it takes over."
   }
 );
 
@@ -1483,7 +1483,7 @@
       "standby 20 ip-active force"
     ],
     answer: [0, 1],
-    explanation: "Winning the role requires a priority higher than every peer, such as 200 against the default 100, and reclaiming the role after an outage requires preemption, since HSRP never preempts by default. Without preempt, R1 would return to service and remain standby indefinitely. The track keyword expects an interface or object and lowers priority on failure rather than guaranteeing the active role, and standby ip-active force is not a valid IOS command."
+    explanation: "Winning the role requires a priority higher than every peer, such as 200 against the default 100, and reclaiming the role after an outage requires preemption, since HSRP never preempts by default. Without preempt, R1 would return to service and remain standby indefinitely. The `track` keyword expects an interface or object and lowers priority on failure rather than guaranteeing the active role, and `standby ip-active force` is not a valid IOS command."
   },
   {
     id: "conn-099",
@@ -1642,7 +1642,7 @@
       "The metric of 1 increases by the interface cost at every router that installs the route"
     ],
     answer: [0, 1],
-    explanation: "The O*E2 code shows an OSPF external type 2 default route, which an ASBR injects into the domain, typically with default-information originate. Type 2 external metrics are not incremented hop by hop, so the metric remains 1 everywhere. The administrative distance is 110 (the first number in brackets), not 1, and a locally configured static default would appear as S*, not O*E2. Only E1 routes accumulate internal cost along the path."
+    explanation: "The O*E2 code shows an OSPF external type 2 default route, which an ASBR injects into the domain, typically with `default-information originate`. Type 2 external metrics are not incremented hop by hop, so the metric remains 1 everywhere. The administrative distance is 110 (the first number in brackets), not 1, and a locally configured static default would appear as S*, not O*E2. Only E1 routes accumulate internal cost along the path."
   },
   {
     id: "conn-109",
@@ -1737,7 +1737,7 @@
       "The time the router took to converge after the last topology change"
     ],
     answer: [1],
-    explanation: "The timestamp in a dynamic route entry shows how long ago the route was placed in or last refreshed in the routing table, which helps identify recent topology changes. OSPF routes do not age out on a countdown timer in the routing table, so there is no expiration value here. The field is unrelated to interface uptime, which appears in show interfaces, and it does not measure convergence time."
+    explanation: "The timestamp in a dynamic route entry shows how long ago the route was placed in or last refreshed in the routing table, which helps identify recent topology changes. OSPF routes do not age out on a countdown timer in the routing table, so there is no expiration value here. The field is unrelated to interface uptime, which appears in `show interfaces`, and it does not measure convergence time."
   },
   {
     id: "conn-115",
@@ -1765,7 +1765,7 @@
       "The static route is preferred over the OSPF route because static routes always override dynamic routes"
     ],
     answer: [0, 1],
-    explanation: "Appending 250 to the ip route command sets the administrative distance of the static route, overriding the default of 1 and making it a floating static. Because 250 is higher than the OSPF distance of 110, the static route stays out of the routing table until the OSPF route disappears, providing backup. The number is not a metric, and static routes win over dynamic routes only when their administrative distance is lower, which is deliberately not the case here."
+    explanation: "Appending 250 to the `ip route` command sets the administrative distance of the static route, overriding the default of 1 and making it a floating static. Because 250 is higher than the OSPF distance of 110, the static route stays out of the routing table until the OSPF route disappears, providing backup. The number is not a metric, and static routes win over dynamic routes only when their administrative distance is lower, which is deliberately not the case here."
   },
   {
     id: "conn-117",
@@ -1860,7 +1860,7 @@
       "The OSPF hello and dead timers do not match between R1 and R2"
     ],
     answer: [0],
-    explanation: "The status administratively down indicates the interface was disabled with the shutdown command, so no hellos can be sent or received and no adjacency can form; issuing no shutdown resolves it. A missing network statement, a passive interface, or mismatched timers could also prevent an adjacency, but none of those conditions produces the administratively down status shown in the exhibit, so they are not supported by the output."
+    explanation: "The status administratively down indicates the interface was disabled with the `shutdown` command, so no hellos can be sent or received and no adjacency can form; issuing `no shutdown` resolves it. A missing network statement, a passive interface, or mismatched timers could also prevent an adjacency, but none of those conditions produces the administratively down status shown in the exhibit, so they are not supported by the output."
   },
   {
     id: "conn-123",
@@ -1904,7 +1904,7 @@
       "Configure the same address on a new loopback interface first"
     ],
     answer: [0],
-    explanation: "The OSPF router ID is selected when the process initializes, so changing it on a running process takes effect only after the process restarts with clear ip ospf process or a reload. Re-entering network statements or bouncing interfaces resets adjacencies but does not force a new router ID selection. A loopback is unnecessary because an explicitly configured router-id always takes precedence over any interface address."
+    explanation: "The OSPF router ID is selected when the process initializes, so changing it on a running process takes effect only after the process restarts with `clear ip ospf process` or a reload. Re-entering network statements or bouncing interfaces resets adjacencies but does not force a new router ID selection. A loopback is unnecessary because an explicitly configured `router-id` always takes precedence over any interface address."
   },
   {
     id: "conn-126",
@@ -1933,7 +1933,7 @@
       "network 0.0.0.0 255.255.255.255 area 0"
     ],
     answer: [0],
-    explanation: "The always keyword makes the router advertise a default route into OSPF unconditionally, regardless of whether a default route exists in its own table. Without the keyword, default-information originate advertises the default only while the router itself has one, which fails the requirement. A static route to null0 would change local forwarding rather than guarantee advertisement, and a quad-zero network statement enables OSPF on interfaces but does not originate a default route."
+    explanation: "The `always` keyword makes the router advertise a default route into OSPF unconditionally, regardless of whether a default route exists in its own table. Without the keyword, `default-information originate` advertises the default only while the router itself has one, which fails the requirement. A static route to null0 would change local forwarding rather than guarantee advertisement, and a quad-zero network statement enables OSPF on interfaces but does not originate a default route."
   },
   {
     id: "conn-128",
@@ -1961,7 +1961,7 @@
       "show ip ospf neighbor"
     ],
     answer: [0, 1],
-    explanation: "The show ip ospf command prints the router ID in its first line, and show ip protocols lists the router ID in the OSPF section along with networks and routing information sources. The show ip route ospf command lists only OSPF-learned prefixes with no router ID, and show ip ospf neighbor displays the router IDs of neighboring routers rather than the local one, which makes it a common trap answer."
+    explanation: "The `show ip ospf` command prints the router ID in its first line, and `show ip protocols` lists the router ID in the OSPF section along with networks and routing information sources. The `show ip route ospf` command lists only OSPF-learned prefixes with no router ID, and `show ip ospf neighbor` displays the router IDs of neighboring routers rather than the local one, which makes it a common trap answer."
   },
   {
     id: "conn-130",
@@ -1975,7 +1975,7 @@
       "The command is rejected because the wildcard mask is invalid"
     ],
     answer: [0],
-    explanation: "A wildcard mask of 255.255.255.255 means no bits need to match, so the statement covers every possible interface address and places all current and future IP-enabled interfaces into area 0. The command does not create or advertise a default route; that requires default-information originate. The wildcard is valid syntax, and matching 0.0.0.0 literally would require a wildcard of 0.0.0.0, not all ones."
+    explanation: "A wildcard mask of 255.255.255.255 means no bits need to match, so the statement covers every possible interface address and places all current and future IP-enabled interfaces into area 0. The command does not create or advertise a default route; that requires `default-information originate`. The wildcard is valid syntax, and matching 0.0.0.0 literally would require a wildcard of 0.0.0.0, not all ones."
   },
   {
     id: "conn-131",
@@ -2004,7 +2004,7 @@
       "Area 0 is a stub area, which prevents adjacency formation"
     ],
     answer: [0],
-    explanation: "The Passive Interface(s) section shows GigabitEthernet0/0 is passive, which means OSPF still advertises the connected subnet into the domain but never sends hellos on that interface, so no neighbor can form there. The network statement 10.10.0.0 0.0.0.255 correctly covers the interface, which is why the subnet is advertised at all. Nothing in the output indicates a duplicate router ID, and the summary line shows one normal area and zero stub areas."
+    explanation: "The Passive Interface(s) section shows GigabitEthernet0/0 is passive, which means OSPF still advertises the connected subnet into the domain but never sends hellos on that interface, so no neighbor can form there. The `network` statement 10.10.0.0 0.0.0.255 correctly covers the interface, which is why the subnet is advertised at all. Nothing in the output indicates a duplicate router ID, and the summary line shows one normal area and zero stub areas."
   },
   {
     id: "conn-133",
@@ -2019,7 +2019,7 @@
       "Issue clear ip ospf process on both routers"
     ],
     answer: [0, 1],
-    explanation: "MTU values are carried in database description packets, and a mismatch causes the routers to loop in EXSTART/EXCHANGE; matching the MTUs removes the conflict, while ip ospf mtu-ignore tells OSPF to skip the MTU check entirely. Adjusting timers or the network type does not affect the MTU comparison. Clearing the OSPF process restarts the adjacency but the routers will hit the same MTU mismatch and fail again."
+    explanation: "MTU values are carried in database description packets, and a mismatch causes the routers to loop in EXSTART/EXCHANGE; matching the MTUs removes the conflict, while `ip ospf mtu-ignore` tells OSPF to skip the MTU check entirely. Adjusting timers or the network type does not affect the MTU comparison. Clearing the OSPF process restarts the adjacency but the routers will hit the same MTU mismatch and fail again."
   },
   {
     id: "conn-134",
@@ -2073,7 +2073,7 @@
       "The router 192.0.2.12 is the designated router for the segment"
     ],
     answer: [0, 1],
-    explanation: "The output explicitly shows the local router ID 192.0.2.11, and the network statement with wildcard 0.0.0.255 enables OSPF in area 0 on any interface inside 10.10.10.0/24. The process ID is locally significant and does not need to match neighbors. The line Distance: (default is 110) confirms the administrative distance is unchanged, and a routing information source is simply a router that supplied routes, not necessarily the DR."
+    explanation: "The output explicitly shows the local router ID 192.0.2.11, and the `network` statement with wildcard 0.0.0.255 enables OSPF in area 0 on any interface inside 10.10.10.0/24. The process ID is locally significant and does not need to match neighbors. The line Distance: (default is 110) confirms the administrative distance is unchanged, and a routing information source is simply a router that supplied routes, not necessarily the DR."
   },
   {
     id: "conn-137",
@@ -2087,7 +2087,7 @@
       "The interfaces are missing link-local addresses"
     ],
     answer: [0],
-    explanation: "Cisco routers do not route IPv6 traffic until ipv6 unicast-routing is enabled globally; without it the device acts as an IPv6 host, which is why its own interfaces answer pings but transit forwarding fails. Static routes use a default administrative distance of 1 and need no explicit value. No dynamic protocol is required for static routing, and link-local addresses are created automatically whenever IPv6 is enabled on an interface."
+    explanation: "Cisco routers do not route IPv6 traffic until `ipv6 unicast-routing` is enabled globally; without it the device acts as an IPv6 host, which is why its own interfaces answer pings but transit forwarding fails. Static routes use a default administrative distance of 1 and need no explicit value. No dynamic protocol is required for static routing, and link-local addresses are created automatically whenever IPv6 is enabled on an interface."
   },
   {
     id: "conn-138",
@@ -2174,7 +2174,7 @@
       "show hsrp summary"
     ],
     answer: [0],
-    explanation: "The show standby brief command lists each HSRP group on a single line with its interface, group number, priority, preempt flag, state, active and standby addresses, and the virtual IP. The show ip interface brief command summarizes interface addresses and status but contains no HSRP information. There is no show hsrp summary command in IOS, and show standby neighbors does not provide the per-group role and priority summary requested."
+    explanation: "The `show standby brief` command lists each HSRP group on a single line with its interface, group number, priority, preempt flag, state, active and standby addresses, and the virtual IP. The `show ip interface brief` command summarizes interface addresses and status but contains no HSRP information. There is no `show hsrp summary` command in IOS, and `show standby neighbors` does not provide the per-group role and priority summary requested."
   },
   {
     id: "conn-144",
@@ -2287,6 +2287,6 @@
       "Shows OSPF timers, cost, network type, and DR/BDR for a link"
     ],
     answer: [3, 0, 1, 2],
-    explanation: "The show ip ospf neighbor command lists each neighbor with its state, such as FULL or 2WAY, making it the primary adjacency check. The show ip route command displays the routes actually installed for packet forwarding after best-path selection. The show standby brief command summarizes every HSRP group's role, priority, and virtual IP on one line each. The show ip ospf interface command reveals per-link OSPF details including hello and dead timers, cost, network type, and the DR and BDR."
+    explanation: "The `show ip ospf neighbor` command lists each neighbor with its state, such as FULL or 2WAY, making it the primary adjacency check. The `show ip route` command displays the routes actually installed for packet forwarding after best-path selection. The `show standby brief` command summarizes every HSRP group's role, priority, and virtual IP on one line each. The `show ip ospf interface` command reveals per-link OSPF details including hello and dead timers, cost, network type, and the DR and BDR."
   }
 );

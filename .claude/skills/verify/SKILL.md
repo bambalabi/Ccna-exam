@@ -34,6 +34,13 @@ node scripts/test-exam-logic.mjs      # DOM-free engine smoke test
   so loop on empty slots, not pool size).
 - Practice mode shows the palette (`#palette-grid`) for free navigation;
   `#submit-exam-btn` fires a `confirm()` dialog — auto-accept dialogs.
+- Practice mode only: `#check-btn` ("Review Answer") is disabled until the
+  answer is complete (1 option / the required count / every DD target), then
+  reveals `#answer-feedback` (verdict + highlighted explanation), locks the
+  question and hides itself. Palette cells get `reviewed-correct` /
+  `reviewed-wrong`. Exam mode must never show `#check-btn`.
+- Explanations (practice feedback and the Review screen) render backtick
+  spans as `.hl-cmd` and known abbreviations as `.hl-abbr` (with `title`).
 - Results: `#domain-breakdown` should only list the domains that were in
   the exam. Then Review Answers, History.
 
