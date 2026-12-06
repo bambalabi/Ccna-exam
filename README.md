@@ -32,7 +32,7 @@ Practice for the Cisco CCNA 200-301 exam right in your browser. No sign-up, no d
 - **Score report** in Cisco style: a score out of 1000 (825 to pass), your percentage, and a breakdown by topic.
 - **Mistake review**: see your answer next to the correct one, with an explanation of why each option is right or wrong.
 - **Progress tracking**: your exam history, score trend, and weakest topics, saved privately in your browser.
-- **Easy-to-read explanations**: IOS commands appear in a terminal font, and networking abbreviations (OSPF, VLAN, ACL…) are highlighted. Hover over one to see what it stands for.
+- **Easy-to-read explanations**: IOS commands appear in a terminal font, and networking abbreviations (OSPF, VLAN, ACL…) are highlighted. Tap or click one to see what it stands for.
 
 ### Study and get hands-on
 - **Study Guide**: 20 topics, including VLANs, EtherChannel, OSPF, NAT, DHCP, SSH, ACLs, and port security. Each has an overview, example configurations, `show` commands to verify, a troubleshooting table, and exam tips.

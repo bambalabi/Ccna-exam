@@ -4,7 +4,7 @@
 //   "...assign the port with the `switchport access vlan 20` command."
 // Abbreviations are recognised from the curated list below (a list, not a
 // "two capitals" rule, so hostnames like SW1, hex like FE80 and OSPF state
-// names like EXSTART are left alone). Hovering one shows what it stands for.
+// names like EXSTART are left alone). Tapping or clicking one shows what it stands for.
 const Highlight = (() => {
   const ABBREVIATIONS = {
     AAA: "Authentication, Authorization, and Accounting",
@@ -276,9 +276,14 @@ const Highlight = (() => {
         code.textContent = tok.text;
         el.appendChild(code);
       } else if (tok.type === "abbr") {
+        // No title attribute: it never shows on touch screens. Tapping or
+        // clicking opens a popup instead (see initPopup).
         const abbr = document.createElement("abbr");
         abbr.className = "hl-abbr";
-        abbr.title = tok.title;
+        abbr.dataset.full = tok.title;
+        abbr.tabIndex = 0;
+        abbr.setAttribute("role", "button");
+        abbr.setAttribute("aria-label", tok.text + ": " + tok.title);
         abbr.textContent = tok.text;
         el.appendChild(abbr);
       } else {
@@ -288,5 +293,64 @@ const Highlight = (() => {
     return el;
   }
 
-  return { render, tokenize, ABBREVIATIONS };
+  // ----- tap / click popup: what the abbreviation stands for -----
+  let popup = null;
+  let popupFor = null;
+
+  function hidePopup() {
+    if (popup) popup.classList.add("hidden");
+    popupFor = null;
+  }
+
+  function showPopup(target) {
+    if (!popup) {
+      popup = document.createElement("div");
+      popup.className = "abbr-popup hidden";
+      popup.setAttribute("role", "tooltip");
+      document.body.appendChild(popup);
+    }
+    popup.textContent = "";
+    const name = document.createElement("strong");
+    name.textContent = target.textContent;
+    const full = document.createElement("span");
+    full.textContent = target.dataset.full;
+    popup.append(name, full);
+    popup.classList.remove("hidden");
+    popupFor = target;
+
+    // Place below the term, flip above if it would run off the screen, and
+    // keep it inside the viewport horizontally.
+    const r = target.getBoundingClientRect();
+    const pw = popup.offsetWidth;
+    const ph = popup.offsetHeight;
+    const margin = 8;
+    let left = r.left + r.width / 2 - pw / 2;
+    left = Math.max(margin, Math.min(left, document.documentElement.clientWidth - pw - margin));
+    let top = r.bottom + 6;
+    if (top + ph > window.innerHeight - margin && r.top - ph - 6 > margin) top = r.top - ph - 6;
+    popup.style.left = left + window.scrollX + "px";
+    popup.style.top = top + window.scrollY + "px";
+  }
+
+  // Click or tap an abbreviation to open its popup; tap it again, tap
+  // anywhere else, press Escape, scroll away or resize to close it.
+  function initPopup() {
+    document.addEventListener("click", (e) => {
+      const abbr = e.target.closest && e.target.closest(".hl-abbr");
+      if (!abbr) return hidePopup();
+      if (popupFor === abbr) return hidePopup();
+      showPopup(abbr);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") return hidePopup();
+      const abbr = e.target.closest && e.target.closest(".hl-abbr");
+      if (abbr && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        popupFor === abbr ? hidePopup() : showPopup(abbr);
+      }
+    });
+    window.addEventListener("resize", hidePopup);
+  }
+
+  return { render, tokenize, initPopup, ABBREVIATIONS };
 })();
